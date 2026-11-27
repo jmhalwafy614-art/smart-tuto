@@ -1,19 +1,18 @@
-// تحميل المفتاح من الذاكرة إذا كان موجوداً
 let apiKey = localStorage.getItem('openrouterKey') || '';
 const apiKeyInput = document.getElementById('apiKeyInput');
 if (apiKey) apiKeyInput.value = apiKey;
 
 function showSection(sectionId, btnElement) {
-    document.querySelectorAll('.page-section').forEach(sec => sec.style.display = 'none');
-    document.getElementById(sectionId + '-section').style.display = 'block';
+    document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+    document.getElementById(sectionId + '-section').classList.add('active');
     document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
-    btnElement.classList.add('active');
+    if (btnElement) btnElement.classList.add('active');
 }
 
 function saveApiKey() {
     apiKey = apiKeyInput.value.trim();
     localStorage.setItem('openrouterKey', apiKey);
-    alert('✅ تم حفظ المفتاح بنجاح! الآن يمكنك سؤال المعلم الذكي.');
+    alert('✅ تم حفظ المفتاح بنجاح!');
 }
 
 const chatBox = document.getElementById('chatBox');
@@ -40,7 +39,7 @@ async function sendMessage() {
                 body: JSON.stringify({
                     "model": "meta-llama/llama-3-8b-instruct:free",
                     "messages": [
-                        {"role": "system", "content": "أنت معلم ذكي. أجب باللغة العربية وبأسلوب مبسط جداً ومشجع."},
+                        {"role": "system", "content": "أنت معلم ذكي. أجب باللغة العربية بأسلوب مبسط."},
                         {"role": "user", "content": text}
                     ]
                 })
@@ -52,28 +51,16 @@ async function sendMessage() {
             if (data.choices && data.choices.length > 0) {
                 addMessage(data.choices[0].message.content, 'ai-message');
             } else {
-                addMessage("⚠️ حدث خطأ في الاتصال. تأكد من المفتاح.", 'ai-message');
+                addMessage("⚠️ حدث خطأ. تأكد من المفتاح.", 'ai-message');
             }
         } catch (error) {
             chatBox.removeChild(loadingMsg);
-            addMessage("⚠️ حدث خطأ في الاتصال بالذكاء الاصطناعي.", 'ai-message');
+            addMessage("⚠️ خطأ في الاتصال.", 'ai-message');
         }
     } else {
         setTimeout(() => {
             chatBox.removeChild(loadingMsg);
-            let aiReply = "";
-            const lowerText = text.toLowerCase();
-
-            if (lowerText.includes('علوم') || lowerText.includes('الخلية')) {
-                aiReply = "🧬 العلوم ممتعة! الخلية هي أساس الحياة. لتفعيل الذكاء الاصطناعي الحقيقي، ضع مفتاح OpenRouter في القائمة الجانبية.";
-            } else if (lowerText.includes('رياضيات')) {
-                aiReply = "📐 الرياضيات لغة الأرقام! لتفعيل الذكاء الاصطناعي الحقيقي، ضع مفتاح OpenRouter في القائمة الجانبية.";
-            } else if (lowerText.includes('مرحبا') || lowerText.includes('السلام')) {
-                aiReply = "أهلاً بك! 👋 أنا جاهز لمساعدتك. (ملاحظة: لتفعيل الإجابات الذكية، ضع مفتاح API في القائمة الجانبية).";
-            } else {
-                aiReply = "💡 سؤال رائع! لكنني أعمل حالياً بنظام المحاكاة. لتحصل على إجابات حقيقية لأي سؤال، ضع مفتاح API في القائمة الجانبية.";
-            }
-            addMessage(aiReply, 'ai-message');
+            addMessage("💡 لتفعيل الذكاء الاصطناعي الحقيقي، ضع مفتاح API في القائمة الجانبية.", 'ai-message');
         }, 1000);
     }
 }
@@ -92,12 +79,9 @@ chatInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') sendMessa
 function simulateScan() {
     const scanResult = document.getElementById('scanResult');
     const uploadBox = document.getElementById('uploadBox');
-    
-    uploadBox.innerHTML = "<p>⏳ جاري تحليل الصورة بالذكاء الاصطناعي...</p>";
-    
+    uploadBox.innerHTML = "<p>⏳ جاري التحليل...</p>";
     setTimeout(() => {
         uploadBox.style.display = 'none';
         scanResult.style.display = 'block';
-        scanResult.style.animation = 'fadeIn 0.5s ease';
-    }, 2000); 
+    }, 1500); 
 }
