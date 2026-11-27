@@ -1,4 +1,3 @@
-// دالة التنقل بين الصفحات
 function showSection(sectionId, btnElement) {
     document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
     document.getElementById(sectionId + '-section').classList.add('active');
@@ -9,7 +8,6 @@ function showSection(sectionId, btnElement) {
 const chatBox = document.getElementById('chatBox');
 const chatInput = document.getElementById('chatInput');
 
-// دالة إرسال الرسالة (الردود الذكية)
 function sendMessage() {
     const text = chatInput.value.trim();
     if (text === '') return;
@@ -17,7 +15,6 @@ function sendMessage() {
     addMessage(text, 'user-message');
     chatInput.value = '';
     
-    // إظهار "جاري التفكير"
     const loadingMsg = addMessage("جاري تحليل السؤال... ⏳", 'ai-message');
 
     setTimeout(() => {
