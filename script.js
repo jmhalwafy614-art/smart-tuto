@@ -16,24 +16,21 @@ function showSection(sectionId) {
 const chatBox = document.getElementById('chatBox');
 const chatInput = document.getElementById('chatInput');
 
-// دالة إرسال الرسالة (المحاكاة الذكية)
+// دالة إرسال الرسالة (محاكاة ذكية)
 function sendMessage() {
     const text = chatInput.value.trim();
     if (text === '') return;
 
-    // إضافة رسالة المستخدم
     addMessage(text, 'user-message');
     chatInput.value = '';
 
-    // إضافة رسالة "جاري التفكير..."
     const loadingMsg = addMessage("جاري تحليل السؤال... ⏳", 'ai-message');
 
-    // محاكاة سرعة الذكاء الاصطناعي (تأخير ثانية ونص)
     setTimeout(() => {
         chatBox.removeChild(loadingMsg);
         let aiReply = "";
 
-        // --- قاعدة معرفة الذكاء الاصطناعي (محاكاة) ---
+        // --- قاعدة المعرفة (محاكاة) ---
         if (text.includes('علوم') || text.includes('الخلية') || text.includes('الطاقة')) {
             aiReply = "مادة العلوم تدرس الطبيعة والكون من حولنا! مثلاً: الخلية هي وحدة بناء الكائن الحي. تنقسم إلى نواة (تتحكم بالخلايا)، وسيتوبلازم، وغشاء. هل تريد أن أشرح لك درساً محدداً مثل (التمثيل الضوئي) أو (الجهاز الهضمي)؟";
         } else if (text.includes('رياضيات') || text.includes('جمع') || text.includes('طرح') || text.includes('ضرب')) {
