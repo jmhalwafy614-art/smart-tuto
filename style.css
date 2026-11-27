@@ -1,48 +1,233 @@
-/* المحتوى الرئيسي */
-.content {
-    flex: 1; 
-    padding: 40px;
-    overflow-y: auto;
-    display: flex; 
-    flex-direction: column;
-    height: 100vh; /* يخلي الطول ثابت */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
 }
 
-/* عشان نخلي المحادثة تاخذ المساحة كاملة */
-#chat-section {
+body {
+    background-color: #09090b;
+    color: #ffffff;
+    height: 100vh;
+    overflow: hidden; /* منع التمرير في الصفحة كاملة */
+}
+
+.dashboard {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+}
+
+/* القائمة الجانبية - عرض ثابت */
+.sidebar {
+    width: 300px;
+    background: rgba(15, 15, 20, 0.95);
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 30px 20px;
     display: flex;
     flex-direction: column;
-    height: 100%; /* ياخذ طول الشاشة */
+    flex-shrink: 0; /* منع القائمة من الانكماش */
 }
 
-/* حاوية المحادثة */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 40px;
+    justify-content: center;
+}
+
+.logo h2 {
+    font-size: 24px;
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: transparent;
+    border: 1px solid transparent;
+    color: #888;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: right;
+}
+
+.nav-btn:hover { background: rgba(255, 255, 255, 0.05); color: #fff; }
+.nav-btn.active { background: rgba(0, 242, 254, 0.1); border-color: #00f2fe; color: #00f2fe; }
+
+/* إعداد المفتاح */
+.api-setup {
+    margin-top: auto;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.api-setup input {
+    width: 100%; padding: 10px;
+    background: #000; border: 1px solid #333;
+    color: #fff; border-radius: 8px; margin-bottom: 10px; font-size: 12px;
+}
+
+.save-btn {
+    width: 100%; padding: 10px;
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    border: none; border-radius: 8px; color: #000; font-weight: bold; cursor: pointer;
+}
+
+/* المحتوى الرئيسي - يأخذ المساحة الباقية */
+.content {
+    flex: 1;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* منع التمرير هنا */
+}
+
+/* الأقسام */
+.page-section {
+    display: none;
+    flex-direction: column;
+    height: 100%;
+}
+.page-section.active {
+    display: flex;
+}
+
+.header-title {
+    margin-bottom: 20px;
+    flex-shrink: 0;
+}
+
+.header-title h1 { font-size: 28px; margin-bottom: 5px; }
+.header-title p { color: #888; font-size: 15px; }
+
+/* حاوية المحادثة - تأخذ المساحة المتبقية */
 .chat-container {
-    display: flex; 
-    flex-direction: column; 
-    flex: 1; /* ياخذ المساحة اللي بين العنوان وخانة الكتابة */
-    background: var(--bg-card); 
-    backdrop-filter: blur(10px);
-    border-radius: 20px; 
-    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    background: rgba(20, 20, 25, 0.6);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
     overflow: hidden;
 }
 
-/* صندوق الرسائل */
 .chat-box {
-    flex: 1; 
-    padding: 30px; 
+    flex: 1;
+    padding: 20px;
     overflow-y: auto;
-    display: flex; 
-    flex-direction: column; 
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.message {
+    padding: 15px 20px;
+    border-radius: 15px;
+    max-width: 80%;
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+.ai-message {
+    background: rgba(0, 242, 254, 0.1);
+    border: 1px solid rgba(0, 242, 254, 0.3);
+    color: #00f2fe;
+    align-self: flex-start;
+    border-bottom-right-radius: 5px;
+}
+
+.user-message {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: #000;
+    font-weight: 600;
+    align-self: flex-end;
+    border-bottom-left-radius: 5px;
+}
+
+/* منطقة الإدخال - تثبت تحت */
+.input-area {
+    display: flex;
+    gap: 10px;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.4);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#chatInput {
+    flex: 1;
+    padding: 15px;
+    background: transparent;
+    border: 1px solid #333;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 16px;
+    outline: none;
+}
+
+#chatInput:focus { border-color: #00f2fe; }
+
+.send-btn {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    border: none;
+    border-radius: 12px;
+    color: #000;
+    cursor: pointer;
+}
+
+/* تنسيقات الصفحات الأخرى */
+.upload-box {
+    background: rgba(20, 20, 25, 0.6);
+    border: 2px dashed #333;
+    border-radius: 20px;
+    padding: 50px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.upload-box:hover { border-color: #00f2fe; }
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 20px;
 }
 
-/* منطقة الإدخال (خانة الكتابة والزر) */
-.input-area {
-    display: flex; 
-    gap: 15px; 
+.stat-card {
+    background: rgba(20, 20, 25, 0.6);
     padding: 20px;
-    border-top: 1px solid var(--border-color);
-    background: rgba(0, 0, 0, 0.4); /* خلفية غامقة عشان تثبت */
-    margin-top: auto; /* هذا السطر هو اللي ينزلها تحت بالضبط */
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
 }
+
+.progress-track {
+    background: rgba(255,255,255,0.05);
+    height: 10px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+.progress-fill { height: 100%; border-radius: 10px; }
