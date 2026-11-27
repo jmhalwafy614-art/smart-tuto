@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المعلم الذكي AI | Smart Tutor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- القائمة الجانبية -->
+    <aside class="sidebar">
+        <div class="logo">🤖 AI Tutor</div>
+        <nav>
+            <button class="nav-btn active" onclick="showSection('chat')">💬 المعلم الذكي</button>
+            <button class="nav-btn" onclick="showSection('scan')">📸 تحويل الصور لأسئلة</button>
+            <button class="nav-btn" onclick="showSection('analysis')">📊 تحليل الأداء</button>
+        </nav>
+    </aside>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="content">
+        
+        <!-- قسم المحادثة (المعلم الذكي) -->
+        <section id="chat-section" class="page-section">
+            <h2>المعلم الذكي 🧠</h2>
+            <p class="subtitle">اسألني عن أي درس وسأشرحه لك بأبسط طريقة!</p>
+            
+            <div class="chat-box" id="chatBox">
+                <div class="message ai-message">
+                    أهلاً بك يا بطل! أنا معلمك الذكي. عن أي درس تريد أن نتحدث اليوم؟ (جرب تسأل عن: الرياضيات، الفيزياء، أو البرمجة)
+                </div>
+            </div>
+
+            <div class="input-area">
+                <input type="text" id="chatInput" placeholder="اكتب سؤالك هنا...">
+                <button onclick="sendMessage()" class="send-btn">إرسال</button>
+            </div>
+        </section>
+
+        <!-- قسم تحويل الصور -->
+        <section id="scan-section" class="page-section" style="display: none;">
+            <h2>تحويل الصور إلى أسئلة 📸</h2>
+            <p class="subtitle">قم برفع صورة لصفحة من الكتاب، وسأقوم بتوليد أسئلة تدريبية فوراً!</p>
+            
+            <div class="upload-area">
+                <div class="upload-box" onclick="simulateScan()">
+                    <span style="font-size: 40px;">📁</span>
+                    <p>اضغط هنا لرفع صورة الدرس</p>
+                </div>
+                <div id="scanResult" class="scan-result" style="display: none;">
+                    <h3>✅ تم تحليل الصورة بنجاح بواسطة AI</h3>
+                    <p><strong>السؤال الأول:</strong> ما هي أقسام الذكاء الاصطناعي؟</p>
+                    <p><strong>السؤال الثاني:</strong> اذكر مثالاً على التعلم العميق.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم التحليل -->
+        <section id="analysis-section" class="page-section" style="display: none;">
+            <h2>تحليل الأداء بالتعلم العميق 📊</h2>
+            <p class="subtitle">بناءً على اختبارك الأخير، إليك النقاط التي تحتاج لمراجعة:</p>
+            
+            <div class="analytics-card">
+                <div class="progress-bar">
+                    <div class="progress" style="width: 80%;">80%</div>
+                </div>
+                <p>مستواك في <strong>الرياضيات</strong> ممتاز، استمر!</p>
+                
+                <div class="progress-bar">
+                    <div class="progress" style="width: 45%; background: #e74c3c;">45%</div>
+                </div>
+                <p>مستواك في <strong>الفيزياء</strong> يحتاج إلى تحسين. الذكاء الاصطناعي يقترح عليك مراجعة: <em>قوانين نيوتن</em>.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
