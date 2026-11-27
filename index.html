@@ -26,18 +26,10 @@
                 📊 تحليل الأداء
             </button>
         </nav>
-
-        <div class="api-setup">
-            <p>🔑 مفتاح AI</p>
-            <input type="password" id="apiKeyInput" placeholder="sk-or-v1-...">
-            <button onclick="saveApiKey()">حفظ المفتاح</button>
-        </div>
     </aside>
 
     <!-- المحتوى الرئيسي -->
     <main class="content">
-        
-        <!-- قسم المحادثة -->
         <section id="chat-section" class="page-section active">
             <div class="header-title">
                 <h1>المعلم الذكي <span class="badge">AI</span></h1>
@@ -47,7 +39,7 @@
             <div class="chat-container">
                 <div class="chat-box" id="chatBox">
                     <div class="message ai-message">
-                        أهلاً بك يا بطل! 👋 أنا معلمك الذكي. اسألني عن أي شي في بالك.
+                        أهلاً بك يا بطل! 👋 أنا معلمك الذكي. كيف أقدر أساعدك في دراستك اليوم؟
                     </div>
                 </div>
                 <div class="input-area">
@@ -57,7 +49,6 @@
             </div>
         </section>
 
-        <!-- قسم الصور -->
         <section id="scan-section" class="page-section">
             <div class="header-title">
                 <h1>تحويل الصور لأسئلة 📸</h1>
@@ -69,12 +60,11 @@
             </div>
             <div id="scanResult" class="scan-result" style="display: none;">
                 <h3>✅ تم تحليل الصورة بنجاح</h3>
-                <p><strong>Q1:</strong> ما هو المفهوم الأساسي في النص؟</p>
-                <p><strong>Q2:</strong> اذكر مثالاً عملياً.</p>
+                <p><strong>السؤال الأول:</strong> ما هو المفهوم الأساسي في النص؟</p>
+                <p><strong>السؤال الثاني:</strong> اذكر مثالاً عملياً على هذا المفهوم.</p>
             </div>
         </section>
 
-        <!-- قسم التحليل -->
         <section id="analysis-section" class="page-section">
             <div class="header-title">
                 <h1>تحليل الأداء 📊</h1>
@@ -91,7 +81,6 @@
                 </div>
             </div>
         </section>
-
     </main>
 
     <script src="script.js"></script>
