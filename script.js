@@ -1,4 +1,4 @@
-const OPENROUTER_API_KEY = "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";
+const OPENROUTER_API_KEY = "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";
 
 // دالة التنقل بين الصفحات
 function showSection(sectionId) {
@@ -40,7 +40,7 @@ async function sendMessage() {
                 "X-Title": "School AI Project"
             },
             body: JSON.stringify({
-                "model": "openrouter/free", // هذا الخيار يختار موديل مجاني شغال تلقائياً
+                "model": "openrouter/free", // الخيار التلقائي للموديلات المجانية
                 "messages": [
                     {"role": "system", "content": "أنت معلم ذكي ومتخصص في تبسيط الدروس للطلاب. أجب على هذا السؤال بوضوح وبأسلوب تعليمي مبسط جداً باللغة العربية."},
                     {"role": "user", "content": text}
