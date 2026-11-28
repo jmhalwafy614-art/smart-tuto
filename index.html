@@ -4,16 +4,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>المعلم الذكي AI | Smart Tutor</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- خلفية متحركة (كرات ضوئية) -->
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
 
-    <!-- القائمة الجانبية -->
+    <main class="content">
+        <section id="chat-section" class="page-section active">
+            <div class="chat-header">
+                <h1>المعلم الذكي AI</h1>
+                <p>اسألني عن أي شي، وسأشرحه لك بأبسط طريقة!</p>
+            </div>
+            
+            <div class="chat-container">
+                <div class="chat-box" id="chatBox">
+                    <div class="msg-row ai">
+                        <div class="msg-bubble">أهلاً بك يا بطل! 👋 أنا معلمك الذكي. كيف أقدر أساعدك في دراستك اليوم؟</div>
+                    </div>
+                </div>
+                
+                <div class="input-area">
+                    <button onclick="sendMessage()" class="send-btn">إرسال</button>
+                    <input type="text" id="chatInput" placeholder="اكتب سؤالك هنا...">
+                </div>
+            </div>
+        </section>
+    </main>
+
     <aside class="sidebar">
         <div class="logo">
             <span class="icon">🤖</span>
@@ -21,81 +38,17 @@
         </div>
         
         <nav class="nav-menu">
-            <button class="nav-btn active" onclick="showSection('chat', this)">
+            <button class="nav-btn active">
                 <span class="nav-icon">💬</span> المعلم الذكي
             </button>
-            <button class="nav-btn" onclick="showSection('scan', this)">
-                <span class="nav-icon">📸</span> تحويل الصور
+            <button class="nav-btn">
+                <span class="nav-icon">📸</span> تحويل الصور لأسئلة
             </button>
-            <button class="nav-btn" onclick="showSection('analysis', this)">
+            <button class="nav-btn">
                 <span class="nav-icon">📊</span> تحليل الأداء
             </button>
         </nav>
-
-        <div class="sidebar-footer">
-            <p>مشروع الطالب</p>
-            <span>النسخة 2.0</span>
-        </div>
     </aside>
-
-    <!-- المحتوى الرئيسي -->
-    <main class="content">
-        <!-- قسم المحادثة -->
-        <section id="chat-section" class="page-section active">
-            <div class="chat-header">
-                <h2>المعلم الذكي <span class="badge">AI</span></h2>
-                <p>اسألني عن أي درس في المنهج وسأشرحه لك فوراً.</p>
-            </div>
-
-            <div class="chat-container">
-                <div class="chat-box" id="chatBox">
-                    <div class="msg-row ai">
-                        <div class="avatar">🤖</div>
-                        <div class="msg-bubble">أهلاً بك يا بطل! 👋 اكتب سؤالك في المربع أدناه، وسأجاوبك كأني معلمك الخاص.</div>
-                    </div>
-                </div>
-                
-                <div class="input-container">
-                    <input type="text" id="chatInput" placeholder="اكتب سؤالك هنا... (مثلاً: 3 متوسط الوراثة)">
-                    <button onclick="sendMessage()" class="send-btn">
-                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- قسم الصور -->
-        <section id="scan-section" class="page-section" style="display:none;">
-            <div class="chat-header">
-                <h2>تحويل الصور لأسئلة 📸</h2>
-                <p>ارفع صورة لصفحة من الكتاب، وسأقوم بتوليد أسئلة تدريبية.</p>
-            </div>
-            <div class="upload-area" onclick="simulateScan()">
-                <div class="upload-icon">📁</div>
-                <p>اضغط هنا لاختيار صورة</p>
-            </div>
-            <div id="scanResult" class="scan-result">
-                <h3>✅ تم تحليل الصورة بنجاح</h3>
-                <p><strong>السؤال الأول:</strong> ما المفهوم الأساسي في النص؟</p>
-                <p><strong>السؤال الثاني:</strong> اذكر مثالاً عملياً.</p>
-            </div>
-        </section>
-
-        <!-- قسم التحليل -->
-        <section id="analysis-section" class="page-section" style="display:none;">
-            <div class="chat-header">
-                <h2>تحليل الأداء 📊</h2>
-                <p>بناءً على تفاعلك، إليك مستواك:</p>
-            </div>
-            <div class="analysis-card">
-                <div class="stat-header"><span>العلوم 🧬</span> <span>85%</span></div>
-                <div class="progress-track"><div class="progress-fill" style="width:85%;"></div></div>
-                
-                <div class="stat-header" style="margin-top: 20px;"><span>الرياضيات 📐</span> <span>60%</span></div>
-                <div class="progress-track"><div class="progress-fill" style="width:60%;"></div></div>
-            </div>
-        </section>
-    </main>
 
     <script src="script.js"></script>
 </body>
