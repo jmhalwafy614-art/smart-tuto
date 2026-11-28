@@ -4,83 +4,388 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>المعلم الذكي AI | Smart Tutor</title>
-    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #09090b 0%, #15151e 100%);
+            color: #fff;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* القائمة الجانبية - بتأثير زجاجي */
+        .sidebar {
+            width: 280px;
+            background: rgba(21, 21, 30, 0.7);
+            backdrop-filter: blur(10px);
+            border-left: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 25px 20px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 5px 0 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 24px;
+            font-weight: 700;
+            color: #00f2fe;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.3);
+        }
+
+        .nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .nav-btn {
+            padding: 16px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: #aaa;
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: right;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+        }
+
+        .nav-btn.active {
+            background: rgba(0, 242, 254, 0.1);
+            border-color: #00f2fe;
+            color: #00f2fe;
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.1);
+        }
+
+        /* المحتوى */
+        .content {
+            flex: 1;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        .page-section {
+            display: none;
+            flex-direction: column;
+            height: 100%;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .page-section.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+
+        p.subtitle {
+            color: #888;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        /* المحادثة */
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            background: rgba(21, 21, 30, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .chat-box {
+            flex: 1;
+            padding: 25px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .message {
+            padding: 15px 20px;
+            border-radius: 18px;
+            max-width: 80%;
+            line-height: 1.6;
+            font-size: 15px;
+            animation: popIn 0.3s ease;
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .ai-message {
+            background: rgba(0, 242, 254, 0.1);
+            color: #00f2fe;
+            align-self: flex-start;
+            border-bottom-right-radius: 5px;
+            border: 1px solid rgba(0, 242, 254, 0.2);
+        }
+
+        .user-message {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: #000;
+            font-weight: 600;
+            align-self: flex-end;
+            border-bottom-left-radius: 5px;
+            box-shadow: 0 4px 15px rgba(0, 242, 254, 0.3);
+        }
+
+        /* مكان الكتابة */
+        .input-area {
+            display: flex;
+            gap: 15px;
+            padding: 20px;
+            background: rgba(10, 10, 15, 0.8);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        #chatInput {
+            flex: 1;
+            padding: 15px 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: #ffffff;
+            color: #000000;
+            font-size: 16px;
+            font-weight: 600;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        #chatInput:focus {
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
+            border-color: #00f2fe;
+        }
+
+        #chatInput::placeholder {
+            color: #999;
+        }
+
+        .send-btn {
+            padding: 0 30px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            color: #000;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 242, 254, 0.4);
+        }
+
+        /* صفحات أخرى */
+        .upload-box {
+            border: 2px dashed rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 60px 20px;
+            text-align: center;
+            cursor: pointer;
+            background: rgba(21, 21, 30, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .upload-box:hover {
+            border-color: #00f2fe;
+            background: rgba(0, 242, 254, 0.05);
+        }
+
+        .scan-result {
+            display: none;
+            background: rgba(21, 21, 30, 0.8);
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(39, 174, 96, 0.3);
+        }
+
+        .analysis-card {
+            background: rgba(21, 21, 30, 0.8);
+            padding: 25px;
+            margin-top: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .progress-track {
+            background: rgba(255, 255, 255, 0.05);
+            height: 10px;
+            border-radius: 5px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #4facfe, #00f2fe);
+            height: 100%;
+            border-radius: 5px;
+        }
+    </style>
 </head>
 <body>
 
     <aside class="sidebar">
-        <div class="logo">
-            <span>🤖</span>
-            <h2>AI Tutor</h2>
-        </div>
-        
+        <div class="logo"><span>🤖</span> AI Tutor</div>
         <nav class="nav-menu">
-            <button class="nav-btn active" onclick="showSection('chat', this)">
-                💬 المعلم الذكي
-            </button>
-            <button class="nav-btn" onclick="showSection('scan', this)">
-                📸 تحويل الصور لأسئلة
-            </button>
-            <button class="nav-btn" onclick="showSection('analysis', this)">
-                📊 تحليل الأداء
-            </button>
+            <button class="nav-btn active" onclick="showSection('chat', this)">💬 المعلم الذكي</button>
+            <button class="nav-btn" onclick="showSection('scan', this)">📸 تحويل الصور لأسئلة</button>
+            <button class="nav-btn" onclick="showSection('analysis', this)">📊 تحليل الأداء</button>
         </nav>
     </aside>
 
     <main class="content">
+        <!-- المحادثة -->
         <section id="chat-section" class="page-section active">
-            <div class="header-title">
-                <h1>المعلم الذكي <span class="badge">AI</span></h1>
-                <p>اسألني عن أي شي، وسأشرحه لك بأبسط طريقة!</p>
-            </div>
+            <h1>المعلم الذكي</h1>
+            <p class="subtitle">اسألني عن أي درس في المنهج، وسأشرحه لك بأبسط طريقة.</p>
             
             <div class="chat-container">
                 <div class="chat-box" id="chatBox">
-                    <div class="message ai-message">
-                        أهلاً بك يا بطل! 👋 أنا معلمك الذكي. كيف أقدر أساعدك في دراستك اليوم؟
-                    </div>
+                    <div class="message ai-message">أهلاً بك يا بطل! 👋 اكتب سؤالك في المربع تحت (مثلاً: 3 متوسط الوراثة).</div>
                 </div>
                 <div class="input-area">
-                    <input type="text" id="chatInput" placeholder="اكتب سؤالك هنا...">
+                    <input type="text" id="chatInput" placeholder="اكتب هنا...">
                     <button onclick="sendMessage()" class="send-btn">إرسال</button>
                 </div>
             </div>
         </section>
 
+        <!-- الصور -->
         <section id="scan-section" class="page-section">
-            <div class="header-title">
-                <h1>تحويل الصور لأسئلة 📸</h1>
-                <p>ارفع صورة لصفحة من الكتاب، وسأولد لك أسئلة.</p>
-            </div>
-            <div class="upload-box" id="uploadBox" onclick="simulateScan()">
-                <span>📁</span>
+            <h1>تحويل الصور لأسئلة 📸</h1>
+            <p class="subtitle">ارفع صورة لصفحة من الكتاب، وسأقوم بتوليد أسئلة تدريبية.</p>
+            <div class="upload-box" onclick="simulateScan()">
+                <div style="font-size: 40px; margin-bottom: 10px;">📁</div>
                 <p>اضغط هنا لاختيار صورة</p>
             </div>
-            <div id="scanResult" class="scan-result" style="display: none;">
-                <h3>✅ تم تحليل الصورة بنجاح</h3>
-                <p><strong>السؤال الأول:</strong> ما هو المفهوم الأساسي في النص؟</p>
+            <div id="scanResult" class="scan-result">
+                <h3 style="color:#27ae60; margin-bottom:10px;">✅ تم تحليل الصورة بنجاح</h3>
+                <p style="margin-bottom:10px;"><strong>السؤال الأول:</strong> ما المفهوم الأساسي في النص؟</p>
                 <p><strong>السؤال الثاني:</strong> اذكر مثالاً عملياً على هذا المفهوم.</p>
             </div>
         </section>
 
+        <!-- التحليل -->
         <section id="analysis-section" class="page-section">
-            <div class="header-title">
-                <h1>تحليل الأداء 📊</h1>
-                <p>بناءً على تفاعلك، إليك مستواك:</p>
-            </div>
-            <div class="analytics-grid">
-                <div class="stat-card">
-                    <p>العلوم 🧬</p>
-                    <div class="progress-track"><div class="progress-fill" style="width: 85%;"></div></div>
+            <h1>تحليل الأداء 📊</h1>
+            <p class="subtitle">بناءً على تفاعلك، إليك مستواك:</p>
+            <div class="analysis-card">
+                <div style="display:flex; justify-content:space-between;">
+                    <span>العلوم 🧬</span>
+                    <span style="color:#00f2fe; font-weight:bold;">85%</span>
                 </div>
-                <div class="stat-card">
-                    <p>الرياضيات 📐</p>
-                    <div class="progress-track"><div class="progress-fill" style="width: 60%;"></div></div>
+                <div class="progress-track">
+                    <div class="progress-fill" style="width:85%;"></div>
+                </div>
+
+                <div style="display:flex; justify-content:space-between; margin-top:20px;">
+                    <span>الرياضيات 📐</span>
+                    <span style="color:#00f2fe; font-weight:bold;">60%</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" style="width:60%;"></div>
                 </div>
             </div>
         </section>
     </main>
 
-    <script src="script.js"></script>
+    <script>
+        function showSection(sectionId, btn) {
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById(sectionId + '-section').classList.add('active');
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        const chatBox = document.getElementById('chatBox');
+        const chatInput = document.getElementById('chatInput');
+
+        function sendMessage() {
+            const text = chatInput.value.trim();
+            if (text === '') return;
+
+            addMessage(text, 'user-message');
+            chatInput.value = '';
+
+            setTimeout(() => {
+                let reply = "";
+                const txt = text.toLowerCase();
+
+                if (txt.includes('سلام') || txt.includes('مرحبا') || txt.includes('هلا')) {
+                    reply = "وعليكم السلام! كيف أقدر أساعدك في دراستك اليوم؟";
+                } else if (txt.includes('3') || txt.includes('ثالث')) {
+                    if (txt.includes('وراثة')) reply = "🧬 الوراثة (ثالث): الجينات تحمل الصفات من الآباء للأبناء، و DNA هو المسؤول عن ذلك.";
+                    else if (txt.includes('درس') || txt.includes('اول')) reply = "🔬 أول درس في ثالث متوسط هو (أسلوب العلم)، يتحدث عن خطوات الطريقة العلمية.";
+                    else reply = "📙 منهج ثالث متوسط يشمل: أسلوب العلم، الزلازل، الوراثة، والتفاعلات الكيميائية.";
+                } else if (txt.includes('2') || txt.includes('ثاني')) {
+                    if (txt.includes('طاقة')) reply = "⚡ درس الطاقة (ثاني): الطاقة تتحول من شكل لآخر ولا تفنى.";
+                    else reply = "📗 منهج ثاني متوسط يشمل: الطاقة، الحركة، دورة الماء، والجهاز التنفسي.";
+                } else if (txt.includes('1') || txt.includes('اول')) {
+                    if (txt.includes('خلية')) reply = "🧬 درس الخلية (أول): الخلية هي وحدة بناء الكائن الحي.";
+                    else reply = "📘 منهج أول متوسط يشمل: العلوم وعملياتها، الخلية، التمثيل الضوئي.";
+                } else {
+                    reply = "💡 اكتب اسم الصف والدرس (مثلاً: 3 متوسط الوراثة) وسأشرحه لك.";
+                }
+                addMessage(reply, 'ai-message');
+            }, 800);
+        }
+
+        function addMessage(text, className) {
+            const div = document.createElement('div');
+            div.className = `message ${className}`;
+            div.innerText = text;
+            chatBox.appendChild(div);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        function simulateScan() {
+            document.getElementById('scanResult').style.display = 'block';
+        }
+    </script>
 </body>
 </html>
