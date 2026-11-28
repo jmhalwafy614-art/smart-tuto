@@ -8,11 +8,12 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- تأثيرات الخلفية -->
-    <div class="bg-orb orb-1"></div>
-    <div class="bg-orb orb-2"></div>
-    <div class="bg-orb orb-3"></div>
+    <!-- خلفية متحركة (كرات ضوئية) -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
 
+    <!-- القائمة الجانبية -->
     <aside class="sidebar">
         <div class="logo">
             <span class="icon">🤖</span>
@@ -37,7 +38,9 @@
         </div>
     </aside>
 
+    <!-- المحتوى الرئيسي -->
     <main class="content">
+        <!-- قسم المحادثة -->
         <section id="chat-section" class="page-section active">
             <div class="chat-header">
                 <h2>المعلم الذكي <span class="badge">AI</span></h2>
@@ -61,6 +64,7 @@
             </div>
         </section>
 
+        <!-- قسم الصور -->
         <section id="scan-section" class="page-section" style="display:none;">
             <div class="chat-header">
                 <h2>تحويل الصور لأسئلة 📸</h2>
@@ -77,6 +81,7 @@
             </div>
         </section>
 
+        <!-- قسم التحليل -->
         <section id="analysis-section" class="page-section" style="display:none;">
             <div class="chat-header">
                 <h2>تحليل الأداء 📊</h2>
