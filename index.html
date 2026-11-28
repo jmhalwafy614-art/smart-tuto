@@ -14,43 +14,57 @@
         }
 
         body {
-            background: linear-gradient(135deg, #09090b 0%, #15151e 100%);
+            background-color: #05050a;
             color: #fff;
             display: flex;
             height: 100vh;
             overflow: hidden;
+            position: relative;
         }
 
-        /* القائمة الجانبية - بتأثير زجاجي */
+        /* خلفية متحركة (كرات ضوئية) */
+        .bg-glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: 0;
+            opacity: 0.4;
+            animation: float 10s infinite alternate;
+        }
+        .glow-1 { width: 400px; height: 400px; background: #00f2fe; top: -100px; right: -100px; }
+        .glow-2 { width: 300px; height: 300px; background: #ff0844; bottom: -100px; left: -100px; animation-delay: -5s; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-30px, 30px); }
+        }
+
+        /* القائمة الجانبية */
         .sidebar {
             width: 280px;
-            background: rgba(21, 21, 30, 0.7);
-            backdrop-filter: blur(10px);
+            background: rgba(15, 15, 25, 0.6);
+            backdrop-filter: blur(15px);
             border-left: 1px solid rgba(255, 255, 255, 0.05);
             padding: 25px 20px;
             display: flex;
             flex-direction: column;
-            box-shadow: 5px 0 15px rgba(0, 0, 0, 0.3);
+            z-index: 1;
         }
 
         .logo {
             text-align: center;
             margin-bottom: 40px;
-            font-size: 24px;
+            font-size: 26px;
             font-weight: 700;
             color: #00f2fe;
             display: flex;
             justify-content: center;
             align-items: center;
             gap: 10px;
-            text-shadow: 0 0 10px rgba(0, 242, 254, 0.3);
+            text-shadow: 0 0 15px rgba(0, 242, 254, 0.5);
         }
 
-        .nav-menu {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
+        .nav-menu { display: flex; flex-direction: column; gap: 15px; }
 
         .nav-btn {
             padding: 16px;
@@ -66,7 +80,8 @@
         }
 
         .nav-btn:hover {
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(0, 242, 254, 0.05);
+            border-color: rgba(0, 242, 254, 0.3);
             color: #fff;
         }
 
@@ -74,86 +89,74 @@
             background: rgba(0, 242, 254, 0.1);
             border-color: #00f2fe;
             color: #00f2fe;
-            box-shadow: 0 0 15px rgba(0, 242, 254, 0.1);
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.15);
         }
 
-        /* المحتوى */
+        /* المحتوى الرئيسي */
         .content {
             flex: 1;
             padding: 30px;
             display: flex;
             flex-direction: column;
             height: 100vh;
+            z-index: 1;
         }
 
-        .page-section {
-            display: none;
-            flex-direction: column;
-            height: 100%;
-            animation: fadeIn 0.4s ease;
-        }
+        .page-section { display: none; flex-direction: column; height: 100%; animation: fadeIn 0.4s ease; }
+        .page-section.active { display: flex; }
 
-        .page-section.active {
-            display: flex;
-        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        h1 {
-            font-size: 28px;
-            margin-bottom: 5px;
-            color: #fff;
-        }
-
-        p.subtitle {
-            color: #888;
-            margin-bottom: 20px;
-            font-size: 14px;
-        }
+        h1 { font-size: 28px; margin-bottom: 5px; color: #fff; }
+        p.subtitle { color: #888; margin-bottom: 20px; font-size: 14px; }
 
         /* المحادثة */
         .chat-container {
             display: flex;
             flex-direction: column;
             flex: 1;
-            background: rgba(21, 21, 30, 0.6);
-            backdrop-filter: blur(10px);
+            background: rgba(20, 20, 30, 0.5);
+            backdrop-filter: blur(15px);
             border-radius: 20px;
             border: 1px solid rgba(255, 255, 255, 0.05);
             overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
         }
 
-        .chat-box {
-            flex: 1;
-            padding: 25px;
-            overflow-y: auto;
+        .chat-box { flex: 1; padding: 25px; overflow-y: auto; display: flex; flex-direction: column; gap: 20px; }
+
+        .message-row { display: flex; align-items: flex-end; gap: 10px; max-width: 85%; }
+        .message-row.user { align-self: flex-end; flex-direction: row-reverse; }
+        .message-row.ai { align-self: flex-start; }
+
+        .avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
             display: flex;
-            flex-direction: column;
-            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+            background: #15151e;
+            border: 1px solid rgba(255,255,255,0.1);
+            flex-shrink: 0;
         }
+        .user .avatar { border-color: rgba(79, 172, 254, 0.5); }
+        .ai .avatar { border-color: rgba(0, 242, 254, 0.5); }
 
         .message {
             padding: 15px 20px;
             border-radius: 18px;
-            max-width: 80%;
             line-height: 1.6;
             font-size: 15px;
             animation: popIn 0.3s ease;
         }
 
-        @keyframes popIn {
-            from { opacity: 0; transform: scale(0.95); }
-            to { opacity: 1; transform: scale(1); }
-        }
+        @keyframes popIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
 
         .ai-message {
             background: rgba(0, 242, 254, 0.1);
             color: #00f2fe;
-            align-self: flex-start;
             border-bottom-right-radius: 5px;
             border: 1px solid rgba(0, 242, 254, 0.2);
         }
@@ -162,7 +165,6 @@
             background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
             color: #000;
             font-weight: 600;
-            align-self: flex-end;
             border-bottom-left-radius: 5px;
             box-shadow: 0 4px 15px rgba(0, 242, 254, 0.3);
         }
@@ -180,7 +182,7 @@
             flex: 1;
             padding: 15px 20px;
             border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 2px solid transparent;
             background: #ffffff;
             color: #000000;
             font-size: 16px;
@@ -190,13 +192,11 @@
         }
 
         #chatInput:focus {
-            box-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
             border-color: #00f2fe;
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
         }
 
-        #chatInput::placeholder {
-            color: #999;
-        }
+        #chatInput::placeholder { color: #999; }
 
         .send-btn {
             padding: 0 30px;
@@ -212,7 +212,7 @@
 
         .send-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0, 242, 254, 0.4);
+            box-shadow: 0 5px 20px rgba(0, 242, 254, 0.5);
         }
 
         /* صفحات أخرى */
@@ -222,18 +222,15 @@
             padding: 60px 20px;
             text-align: center;
             cursor: pointer;
-            background: rgba(21, 21, 30, 0.5);
+            background: rgba(20, 20, 30, 0.5);
             transition: all 0.3s ease;
         }
 
-        .upload-box:hover {
-            border-color: #00f2fe;
-            background: rgba(0, 242, 254, 0.05);
-        }
+        .upload-box:hover { border-color: #00f2fe; background: rgba(0, 242, 254, 0.05); }
 
         .scan-result {
             display: none;
-            background: rgba(21, 21, 30, 0.8);
+            background: rgba(20, 20, 30, 0.8);
             padding: 20px;
             margin-top: 20px;
             border-radius: 15px;
@@ -241,7 +238,7 @@
         }
 
         .analysis-card {
-            background: rgba(21, 21, 30, 0.8);
+            background: rgba(20, 20, 30, 0.8);
             padding: 25px;
             margin-top: 20px;
             border-radius: 15px;
@@ -265,6 +262,10 @@
 </head>
 <body>
 
+    <!-- خلفية متحركة -->
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+
     <aside class="sidebar">
         <div class="logo"><span>🤖</span> AI Tutor</div>
         <nav class="nav-menu">
@@ -282,7 +283,11 @@
             
             <div class="chat-container">
                 <div class="chat-box" id="chatBox">
-                    <div class="message ai-message">أهلاً بك يا بطل! 👋 اكتب سؤالك في المربع تحت (مثلاً: 3 متوسط الوراثة).</div>
+                    <!-- رسالة الترحيب -->
+                    <div class="message-row ai">
+                        <div class="avatar">🤖</div>
+                        <div class="message ai-message">أهلاً بك يا بطل! اكتب سؤالك في المربع تحت (مثلاً: 3 متوسط الوراثة).</div>
+                    </div>
                 </div>
                 <div class="input-area">
                     <input type="text" id="chatInput" placeholder="اكتب هنا...">
@@ -345,10 +350,16 @@
             const text = chatInput.value.trim();
             if (text === '') return;
 
-            addMessage(text, 'user-message');
+            // إضافة رسالة المستخدم (مع الأيقونة)
+            addMessage(text, 'user-message', '🧑‍🎓', 'user');
             chatInput.value = '';
 
+            // مؤشر التفكير
+            const loadingRow = addMessage("جاري التفكير... ⏳", 'ai-message', '🤖', 'ai');
+
             setTimeout(() => {
+                chatBox.removeChild(loadingRow);
+                
                 let reply = "";
                 const txt = text.toLowerCase();
 
@@ -367,16 +378,30 @@
                 } else {
                     reply = "💡 اكتب اسم الصف والدرس (مثلاً: 3 متوسط الوراثة) وسأشرحه لك.";
                 }
-                addMessage(reply, 'ai-message');
-            }, 800);
+                
+                // إضافة رد المعلم (مع الأيقونة)
+                addMessage(reply, 'ai-message', '🤖', 'ai');
+            }, 1000);
         }
 
-        function addMessage(text, className) {
-            const div = document.createElement('div');
-            div.className = `message ${className}`;
-            div.innerText = text;
-            chatBox.appendChild(div);
+        function addMessage(text, messageClass, avatarIcon, rowClass) {
+            const row = document.createElement('div');
+            row.className = `message-row ${rowClass}`;
+            
+            const avatar = document.createElement('div');
+            avatar.className = 'avatar';
+            avatar.innerText = avatarIcon;
+            
+            const msg = document.createElement('div');
+            msg.className = `message ${messageClass}`;
+            msg.innerText = text;
+
+            row.appendChild(avatar);
+            row.appendChild(msg);
+            chatBox.appendChild(row);
             chatBox.scrollTop = chatBox.scrollHeight;
+            
+            return row;
         }
 
         chatInput.addEventListener('keypress', (e) => {
