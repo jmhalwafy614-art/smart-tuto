@@ -7,77 +7,87 @@
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
-        body { background: #0f172a; color: #fff; display: flex; height: 100vh; overflow: hidden; }
+        body { background-color: #1e1e2f; color: #e0e0e0; display: flex; height: 100vh; overflow: hidden; }
         
-        .sidebar { width: 280px; background: #1e293b; padding: 25px 20px; display: flex; flex-direction: column; border-left: 1px solid #334155; }
-        .logo { text-align: center; font-size: 24px; font-weight: bold; color: #38bdf8; margin-bottom: 40px; }
-        .nav-btn { padding: 15px; background: transparent; border: none; color: #94a3b8; border-radius: 10px; cursor: pointer; text-align: right; font-size: 16px; margin-bottom: 10px; transition: 0.3s; }
-        .nav-btn:hover { background: #334155; color: #fff; }
-        .nav-btn.active { background: #0ea5e9; color: #fff; }
+        .sidebar { width: 260px; background-color: #151521; padding: 20px; display: flex; flex-direction: column; }
+        .logo { text-align: center; font-size: 22px; font-weight: bold; color: #7289da; margin-bottom: 30px; }
+        .nav-btn { padding: 12px; background: transparent; border: none; color: #b9bbbe; border-radius: 8px; cursor: pointer; text-align: right; font-size: 15px; margin-bottom: 8px; }
+        .nav-btn.active { background-color: #2c2f45; color: #fff; }
 
-        .content { flex: 1; padding: 30px; display: flex; flex-direction: column; }
-        .page-section { display: none; flex-direction: column; height: 100%; }
-        .page-section.active { display: flex; }
-        h1 { font-size: 28px; color: #f8fafc; margin-bottom: 5px; }
-        p.subtitle { color: #94a3b8; margin-bottom: 20px; font-size: 14px; }
-
-        .chat-container { display: flex; flex-direction: column; flex: 1; background: #1e293b; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
-        .chat-box { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; }
+        .content { flex: 1; display: flex; flex-direction: column; height: 100vh; }
+        .chat-container { flex: 1; display: flex; flex-direction: column; max-width: 800px; margin: 0 auto; width: 100%; }
         
-        .message-row { display: flex; align-items: flex-end; gap: 10px; max-width: 85%; }
-        .message-row.user { align-self: flex-end; flex-direction: row-reverse; }
-        .message-row.ai { align-self: flex-start; }
-        .avatar { width: 35px; height: 35px; border-radius: 50%; background: #334155; display: flex; justify-content: center; align-items: center; font-size: 18px; }
+        .chat-box { flex: 1; padding: 30px; overflow-y: auto; display: flex; flex-direction: column; gap: 20px; }
+        
+        .msg { display: flex; gap: 15px; max-width: 90%; }
+        .msg.ai { align-self: flex-start; }
+        .msg.user { align-self: flex-end; flex-direction: row-reverse; }
+        
+        .avatar { width: 35px; height: 35px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 20px; flex-shrink: 0; }
+        .msg.ai .avatar { background: #7289da; color: white; }
+        .msg.user .avatar { background: #4f545c; color: white; }
 
-        .message { padding: 15px 20px; border-radius: 15px; font-size: 15px; line-height: 1.6; }
-        .ai-message { background: #334155; color: #f8fafc; border-bottom-right-radius: 4px; }
-        .user-message { background: #0ea5e9; color: #fff; font-weight: 600; border-bottom-left-radius: 4px; }
+        .bubble { padding: 12px 20px; border-radius: 10px; font-size: 15px; line-height: 1.7; }
+        .msg.ai .bubble { background: #2c2f45; color: #ececec; }
+        .msg.user .bubble { background: #7289da; color: white; }
 
-        .input-area { display: flex; gap: 10px; padding: 20px; background: #0f172a; }
-        #chatInput { flex: 1; padding: 15px; border-radius: 10px; border: none; background: #fff; color: #000; font-size: 16px; font-weight: bold; outline: none; }
-        .send-btn { padding: 0 30px; background: #0ea5e9; border: none; border-radius: 10px; color: #fff; font-weight: bold; font-size: 16px; cursor: pointer; transition: 0.3s; }
-        .send-btn:hover { background: #0284c7; }
+        .input-area { padding: 20px; background: #1e1e2f; }
+        .input-wrapper { background: #2c2f45; border-radius: 15px; display: flex; padding: 10px; border: 1px solid #444; }
+        #chatInput { flex: 1; background: transparent; border: none; color: white; padding: 10px; font-size: 16px; outline: none; }
+        .send-btn { background: #7289da; color: white; border: none; padding: 10px 20px; border-radius: 10px; font-weight: bold; cursor: pointer; }
     </style>
 </head>
 <body>
     <aside class="sidebar">
         <div class="logo">🤖 AI Tutor</div>
         <button class="nav-btn active" onclick="showSection('chat', this)">💬 المعلم الذكي</button>
-        <button class="nav-btn" onclick="showSection('scan', this)">📸 تحويل الصور لأسئلة</button>
+        <button class="nav-btn" onclick="showSection('scan', this)">📸 تحويل الصور</button>
         <button class="nav-btn" onclick="showSection('analysis', this)">📊 تحليل الأداء</button>
     </aside>
     <main class="content">
-        <section id="chat-section" class="page-section active">
-            <h1>المعلم الذكي</h1>
-            <p class="subtitle">اسألني عن أي درس في المنهج.</p>
+        <section id="chat-section" class="page-section active" style="display:flex; flex-direction:column; height:100%;">
             <div class="chat-container">
                 <div class="chat-box" id="chatBox">
-                    <div class="message-row ai"><div class="avatar">🤖</div><div class="message ai-message">أهلاً بك! اكتب سؤالك (مثلاً: 3 متوسط الوراثة).</div></div>
+                    <div class="msg ai">
+                        <div class="avatar">🤖</div>
+                        <div class="bubble">أهلاً بك يا بطل! اكتب سؤالك (مثلاً: 3 متوسط الوراثة).</div>
+                    </div>
                 </div>
                 <div class="input-area">
-                    <input type="text" id="chatInput" placeholder="اكتب هنا...">
-                    <button onclick="sendMessage()" class="send-btn">إرسال</button>
+                    <div class="input-wrapper">
+                        <input type="text" id="chatInput" placeholder="اكتب رسالتك هنا...">
+                        <button onclick="sendMessage()" class="send-btn">إرسال</button>
+                    </div>
                 </div>
             </div>
         </section>
-        <!-- باقي الأقسام مشابهة -->
+        <section id="scan-section" class="page-section" style="display:none; padding:30px;">قسم الصور</section>
+        <section id="analysis-section" class="page-section" style="display:none; padding:30px;">قسم التحليل</section>
     </main>
+
     <script>
-        function showSection(id, btn) { document.querySelectorAll('.page-section').forEach(s=>s.classList.remove('active')); document.getElementById(id+'-section').classList.add('active'); document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
+        function showSection(id, btn) {
+            document.querySelectorAll('.page-section').forEach(s=>s.style.display='none');
+            document.getElementById(id+'-section').style.display='flex';
+            document.getElementById(id+'-section').style.flexDirection='column';
+            document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+            btn.classList.add('active');
+        }
         const chatBox = document.getElementById('chatBox');
         function sendMessage() {
             const input = document.getElementById('chatInput');
             if(!input.value.trim()) return;
             const txt = input.value; input.value = '';
-            addMsg(txt, 'user-message', '🧑‍🎓', 'user');
+            addMsg(txt, 'user', '🧑‍🎓');
             setTimeout(() => {
-                let reply = txt.includes('وراثة') ? "🧬 الوراثة: الجينات تحمل الصفات." : "💡 اكتب اسم الصف والدرس.";
-                addMsg(reply, 'ai-message', '🤖', 'ai');
+                let reply = "💡 رد تجريبي: الوضع الليلي فخم جداً.";
+                if(txt.includes('وراثة')) reply = "🧬 الوراثة: الجينات تحمل الصفات من الآباء للأبناء.";
+                addMsg(reply, 'ai', '🤖');
             }, 800);
         }
-        function addMsg(text, cls, icon, rowCls) {
-            const row = document.createElement('div'); row.className = `message-row ${rowCls}`;
-            row.innerHTML = `<div class="avatar">${icon}</div><div class="message ${cls}">${text}</div>`;
+        function addMsg(text, type, icon) {
+            const row = document.createElement('div'); row.className = `msg ${type}`;
+            row.innerHTML = `<div class="avatar">${icon}</div><div class="bubble">${text}</div>`;
             chatBox.appendChild(row); chatBox.scrollTop = chatBox.scrollHeight;
         }
         document.getElementById('chatInput').addEventListener('keypress', e => { if(e.key==='Enter') sendMessage(); });
