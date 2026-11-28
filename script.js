@@ -42,6 +42,7 @@ function sendMessage() {
     }, 1000);
 }
 
+// تأثير الكتابة حرف بحرف (لمسة احترافية)
 function typeWriter(text) {
     const row = document.createElement('div');
     row.className = 'msg-row ai';
@@ -55,7 +56,7 @@ function typeWriter(text) {
             bubble.innerText += text.charAt(i);
             i++;
             chatBox.scrollTop = chatBox.scrollHeight;
-            setTimeout(type, 25);
+            setTimeout(type, 25); // سرعة الكتابة
         }
     }
     type();
