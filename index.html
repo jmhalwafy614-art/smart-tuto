@@ -79,17 +79,15 @@
             </div>
             
             <div class="input-area">
-                <!-- زر المايك -->
-                <button id="micBtn" class="mic-btn" onclick="toggleMic()" title="اضغط للتحدث">
-                    🎤
-                </button>
-
+                <button id="micBtn" class="mic-btn" onclick="toggleMic()" title="اضغط للتحدث">🎤</button>
                 <input type="text" id="chatInput" placeholder="اكتب سؤالك هنا...">
                 <button onclick="sendMessage()" class="send-btn">إرسال</button>
             </div>
         </div>
     </main>
 
+    <!-- مكتبة الصوت العربي الاحترافية -->
+    <script src="https://unpkg.com/@microsoft/immersive-reader-sdk@1.1.0/dist/immersive-reader-sdk.js"></script>
     <script>
         const chatBox = document.getElementById('chatBox');
         const chatInput = document.getElementById('chatInput');
@@ -98,11 +96,11 @@
         let isListening = false;
         let recognition = null;
 
-        // إعداد التعرف على الصوت (Speech to Text)
+        // إعداد التعرف على الصوت
         if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
             const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
             recognition = new SpeechRecognition();
-            recognition.lang = 'ar-SA'; // اللغة العربية
+            recognition.lang = 'ar-SA';
             recognition.continuous = false;
             recognition.interimResults = false;
 
@@ -118,15 +116,13 @@
                 isListening = false;
                 micBtn.classList.remove('listening');
                 micBtn.innerHTML = '🎤';
-                sendMessage(); // إرسال تلقائي بعد التحدث
+                sendMessage();
             };
 
             recognition.onerror = function(event) {
-                console.error(event.error);
                 isListening = false;
                 micBtn.classList.remove('listening');
                 micBtn.innerHTML = '🎤';
-                alert('حدث خطأ في المايك. تأكد من إعطاء الإذن للمتصفح.');
             };
 
             recognition.onend = function() {
@@ -135,39 +131,51 @@
                 micBtn.innerHTML = '🎤';
             };
         } else {
-            micBtn.style.display = 'none'; // إخفاء الزر إذا كان المتصفح لا يدعمه
+            micBtn.style.display = 'none';
         }
 
-        // دالة تشغيل/إيقاف المايك
         function toggleMic() {
             if (!recognition) return;
-            if (isListening) {
-                recognition.stop();
-            } else {
-                recognition.start();
-            }
+            if (isListening) recognition.stop();
+            else recognition.start();
         }
 
-        // دالة نطق الرد بصوت (Text to Speech) معدلة
+        // دالة تنظيف النص من الرموز التعبيرية (عشان ما يقرأها)
+        function cleanTextForSpeech(text) {
+            // إزالة الرموز التعبيرية والأيقونات
+            return text.replace(/[\u{1F600}-\u{1F64F}\u{1F300}-\u{1F5FF}\u{1F680}-\u{1F6FF}\u{1F700}-\u{1F77F}\u{1F780}-\u{1F7FF}\u{1F800}-\u{1F8FF}\u{1F900}-\u{1F9FF}\u{1FA00}-\u{1FA6F}\u{1FA70}-\u{1FAFF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}]/gu, '');
+        }
+
+        // دالة نطق النص العربي بشكل احترافي
         function speakText(text) {
             if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel(); // إيقاف أي صوت شغال
+                window.speechSynthesis.cancel(); 
                 
-                const utterance = new SpeechSynthesisUtterance(text);
-                
-                // البحث عن صوت عربي في جهاز المستخدم
-                const voices = window.speechSynthesis.getVoices();
-                const arabicVoice = voices.find(voice => voice.lang.includes('ar'));
+                // تنظيف النص من الرموز
+                const cleanText = cleanTextForSpeech(text);
+                if (cleanText.trim() === '') return; 
 
-                if (arabicVoice) {
-                    utterance.voice = arabicVoice;
-                    utterance.lang = 'ar-SA'; // اللغة العربية
-                } else {
-                    utterance.lang = 'ar'; // محاولة استخدام العربية كإعداد افتراضي
+                const utterance = new SpeechSynthesisUtterance(cleanText);
+                
+                // محاولة إيجاد صوت عربي من نظام التشغيل
+                const voices = window.speechSynthesis.getVoices();
+                let bestVoice = null;
+                
+                // نبحث عن أفضل صوت عربي متاح
+                for (let voice of voices) {
+                    if (voice.lang.includes('ar')) {
+                        bestVoice = voice;
+                        break;
+                    }
                 }
 
-                utterance.rate = 0.9; // تبطيء النطق شوي عشان يكون واضح
-                utterance.pitch = 1.0;
+                if (bestVoice) {
+                    utterance.voice = bestVoice;
+                }
+                
+                utterance.lang = 'ar-SA';
+                utterance.rate = 0.85; // سرعة هادئة جداً وواضحة
+                utterance.pitch = 1.0; // نبرة طبيعية
                 
                 window.speechSynthesis.speak(utterance);
             }
@@ -194,24 +202,23 @@
                 let reply = "";
                 const txt = text.toLowerCase();
 
-                // الردود الذكية
                 if (txt.includes('سلام') || txt.includes('مرحبا') || txt.includes('هلا') || txt.includes('السلام عليكم')) {
-                    reply = "وعليكم السلام ورحمة الله وبركاته! 🌟 وش تبي تذاكر اليوم؟ (مثلاً: علوم)";
+                    reply = "وعليكم السلام ورحمة الله وبركاته! وش تبي تذاكر اليوم؟ (مثلاً: علوم)";
                 } 
                 else if (txt.includes('وراثة') || txt.includes('جينات')) {
-                    reply = "🧬 درس الوراثة في ثالث متوسط: هو انتقال الصفات من الآباء إلى الأبناء. المسؤول عن ذلك هو الجينات. مثلاً، لون عينيك جاء من جينات والديك.";
+                    reply = "درس الوراثة في ثالث متوسط: هو انتقال الصفات من الآباء إلى الأبناء. المسؤول عن ذلك هو الجينات. مثلاً، لون عينيك جاء من جينات والديك.";
                 }
                 else if (txt.includes('أسلوب') || txt.includes('اسلوب')) {
-                    reply = "🔬 درس أسلوب العلم: هو الطريقة العلمية لحل المشكلات. خطواته: 1. الملاحظة 2. الفرضية 3. التجربة 4. تحليل البيانات 5. الاستنتاج.";
+                    reply = "درس أسلوب العلم: هو الطريقة العلمية لحل المشكلات. خطواته: أولا الملاحظة، ثانيا الفرضية، ثالثا التجربة، رابعا تحليل البيانات، خامسا الاستنتاج.";
                 }
                 else if (txt.includes('زلازل') || txt.includes('براكين')) {
-                    reply = "🌍 درس الزلازل والبراكين: الزلازل بسبب تحرك الصفائح، والبراكين بسبب خروج الحمم من باطن الأرض.";
+                    reply = "درس الزلازل والبراكين: الزلازل بسبب تحرك الصفائح، والبراكين بسبب خروج الحمم من باطن الأرض.";
                 }
                 else if (txt.includes('علوم') || txt.includes('علم')) {
-                    reply = "📙 منهج العلوم ثالث متوسط يشمل: أسلوب العلم، الزلازل والبراكين، الوراثة، والتفاعلات الكيميائية. اكتب اسم الدرس وسأشرحه لك فوراً.";
+                    reply = "منهج العلوم ثالث متوسط يشمل: أسلوب العلم، الزلازل والبراكين، الوراثة، والتفاعلات الكيميائية. اكتب اسم الدرس وسأشرحه لك فوراً.";
                 }
                 else {
-                    reply = "💡 سؤال رائع! اكتب اسم المادة أو اسم الدرس عشان أشرحه لك فوراً.";
+                    reply = "سؤال رائع! اكتب اسم المادة أو اسم الدرس عشان أشرحه لك فوراً.";
                 }
 
                 const aiRow = document.createElement('div');
@@ -220,7 +227,7 @@
                 chatBox.appendChild(aiRow);
                 chatBox.scrollTop = chatBox.scrollHeight;
 
-                // نطق الرد بالصوت
+                // تشغيل الصوت الواضح
                 speakText(reply);
 
             }, 1000); 
