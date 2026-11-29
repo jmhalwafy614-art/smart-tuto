@@ -60,7 +60,7 @@
             </div>
             
             <div class="input-area">
-                <input type="text" id="chatInput" placeholder="اكتب سؤالك هنا... (مثلاً: شرح الوراثة)">
+                <input type="text" id="chatInput" placeholder="اكتب سؤالك هنا...">
                 <button onclick="sendMessage()" class="send-btn">إرسال</button>
             </div>
         </div>
@@ -70,14 +70,14 @@
         const chatBox = document.getElementById('chatBox');
         const chatInput = document.getElementById('chatInput');
 
-        // المفتاح يُحفظ في المتصفح فقط لتفادي حظر GitHub
+        // المفتاح يُطلب أول مرة ويُحفظ في المتصفح
         let apiKey = localStorage.getItem('openrouterKey') || '';
 
         async function sendMessage() {
             const text = chatInput.value.trim();
             if (text === '') return;
 
-            // إضافة رسالة المستخدم
+            // رسالة المستخدم
             const userRow = document.createElement('div');
             userRow.className = 'msg-row user';
             userRow.innerHTML = `<div class="msg-bubble">${text}</div>`;
@@ -90,20 +90,20 @@
             chatBox.appendChild(loadingRow);
             chatBox.scrollTop = chatBox.scrollHeight;
 
-            // إذا ما فيه مفتاح، يطلبه من المتصفح
+            // طلب المفتاح إذا مو موجود
             if (!apiKey) {
-                apiKey = prompt("مرحباً! عشان تفعل الذكاء الاصطناعي الحقيقي، ضع مفتاح OpenRouter هنا (يبدأ بـ sk-or-v1-):");
+                apiKey = prompt("🔑 يرجى إدخال مفتاح OpenRouter (يبدأ بـ sk-or-v1-):");
                 if (apiKey) {
                     localStorage.setItem('openrouterKey', apiKey);
                 } else {
                     chatBox.removeChild(loadingRow);
-                    alert("تم إلغاء العملية. تحتاج مفتاح لتشغيل المعلم.");
+                    alert("تم إلغاء العملية. يرجى إدخال المفتاح.");
                     return;
                 }
             }
 
             try {
-                // الاتصال بـ OpenRouter
+                // الاتصال بالذكاء الاصطناعي
                 const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
                     method: "POST",
                     headers: {
