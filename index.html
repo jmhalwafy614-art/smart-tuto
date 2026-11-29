@@ -1,214 +1,319 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>المعلم الذكي AI | Smart Tutor</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
-        body { background-color: #0f1115; color: #fff; display: flex; height: 100vh; overflow: hidden; }
-        
-        .sidebar { width: 280px; background-color: #15171e; border-left: 1px solid #1f2229; padding: 30px 20px; display: flex; flex-direction: column; order: 2; }
-        .logo { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 40px; color: #00f2fe; font-size: 24px; font-weight: 700; }
-        .nav-menu { display: flex; flex-direction: column; gap: 12px; }
-        .nav-btn { background: transparent; border: 1px solid transparent; color: #8b929e; padding: 15px; border-radius: 10px; cursor: pointer; text-align: right; font-size: 15px; font-weight: 600; transition: 0.3s; }
-        .nav-btn:hover, .nav-btn.active { background-color: #1a2b36; border: 1px solid #00f2fe; color: #00f2fe; }
-
-        .content { flex: 1; display: flex; flex-direction: column; height: 100vh; padding: 30px; order: 1; }
-        .chat-header { margin-bottom: 20px; text-align: center; }
-        .chat-header h1 { font-size: 32px; font-weight: 700; margin-bottom: 5px; }
-        .chat-header p { color: #8b929e; font-size: 15px; }
-
-        .chat-container { flex: 1; display: flex; flex-direction: column; background-color: #15171e; border-radius: 15px; border: 1px solid #1f2229; overflow: hidden; }
-        .chat-box { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; }
-        .msg-row { display: flex; max-width: 85%; }
-        .msg-row.ai { align-self: flex-start; }
-        .msg-row.user { align-self: flex-end; }
-        .msg-bubble { padding: 15px 20px; border-radius: 12px; font-size: 15px; line-height: 1.7; }
-        .ai .msg-bubble { background-color: #1a2b36; border: 1px solid rgba(0, 242, 254, 0.2); color: #e0faff; }
-        .user .msg-bubble { background-color: #00f2fe; color: #000; font-weight: 600; }
-
-        .input-area { display: flex; padding: 15px; background-color: #0d0f17; border-top: 1px solid #1f2229; gap: 10px; align-items: center; }
-        
-        .mic-btn { 
-            width: 50px; height: 50px; border-radius: 50%; 
-            background-color: #1f2229; color: #8b929e; 
-            border: 2px solid #1f2229; cursor: pointer; 
-            font-size: 20px; display: flex; justify-content: center; align-items: center; transition: 0.3s;
-        }
-        .mic-btn:hover { border-color: #00f2fe; color: #00f2fe; }
-        .mic-btn.listening { background-color: #ff0844; color: #fff; border-color: #ff0844; animation: pulse 1s infinite; }
-
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(255, 8, 68, 0.7); }
-            70% { box-shadow: 0 0 0 10px rgba(255, 8, 68, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(255, 8, 68, 0); }
-        }
-
-        #chatInput { flex: 1; padding: 15px; background-color: #15171e; border: 1px solid #1f2229; border-radius: 10px; color: #fff; font-size: 15px; outline: none; }
-        #chatInput:focus { border-color: #00f2fe; }
-        
-        .send-btn { padding: 15px 30px; background-color: #00f2fe; color: #000; border: none; border-radius: 10px; font-weight: 700; font-size: 15px; cursor: pointer; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>المعلم الذكي | علوم ثالث متوسط</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1115;--panel:#15171e;--line:#1f2229;--ink:#fff;--mut:#8b929e;--acc:#00f2fe;--accbg:#1a2b36;--aitx:#e0faff;--onacc:#000;--rec:#ff0844;--ok:#22c55e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f3f6f9;--panel:#fff;--line:#dde3ea;--ink:#0f1115;--mut:#5b6573;--acc:#0891b2;--accbg:#e6f6fa;--aitx:#0b3a47;--onacc:#fff}}
+:root[data-theme="dark"]{--bg:#0f1115}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',Tahoma,sans-serif}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);display:flex;overflow:hidden}
+.sidebar{width:270px;background:var(--panel);border-left:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:8px;overflow-y:auto}
+.logo{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:18px;color:var(--acc);font-size:22px;font-weight:700}
+.sec{color:var(--mut);font-size:12px;margin:10px 6px 2px}
+.nav-btn{background:transparent;border:1px solid transparent;color:var(--mut);padding:11px 14px;border-radius:10px;cursor:pointer;text-align:right;font-size:14px;font-weight:600;transition:.25s}
+.nav-btn:hover,.nav-btn.active{background:var(--accbg);border-color:var(--acc);color:var(--acc)}
+.content{flex:1;min-width:0;display:flex;flex-direction:column;padding:20px 24px}
+.chat-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.chat-header h1{font-size:24px}.chat-header p{color:var(--mut);font-size:13px}
+.tools{display:flex;gap:8px}
+.tool{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:13px;font-weight:600}
+.tool[aria-pressed="false"]{color:var(--mut)}
+.chat-container{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--panel);border-radius:15px;border:1px solid var(--line);overflow:hidden}
+.chat-box{flex:1;padding:18px;overflow-y:auto;display:flex;flex-direction:column;gap:14px}
+.msg-row{display:flex;max-width:88%}
+.msg-row.ai{align-self:flex-start}.msg-row.user{align-self:flex-end}
+.msg-bubble{padding:13px 18px;border-radius:12px;font-size:15px;line-height:1.85;word-break:break-word}
+.ai .msg-bubble{background:var(--accbg);border:1px solid color-mix(in srgb,var(--acc) 25%,transparent);color:var(--aitx)}
+.user .msg-bubble{background:var(--acc);color:var(--onacc);font-weight:600}
+.msg-bubble b{color:var(--acc)}.user .msg-bubble b{color:inherit}
+.msg-bubble h4{margin:6px 0 2px;font-size:16px;color:var(--acc)}
+.speak{margin-top:8px;background:none;border:1px solid var(--line);color:var(--mut);border-radius:8px;padding:3px 10px;cursor:pointer;font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 12px}
+.chip{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:20px;padding:6px 14px;cursor:pointer;font-size:13px}
+.chip:hover{border-color:var(--acc);color:var(--acc)}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.opt{text-align:right;background:var(--panel);border:1px solid var(--line);color:var(--ink);padding:10px 14px;border-radius:10px;cursor:pointer;font-size:14px}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,transparent)}
+.opt.wrong{border-color:var(--rec);background:color-mix(in srgb,var(--rec) 15%,transparent)}
+.input-area{display:flex;padding:12px;border-top:1px solid var(--line);gap:10px;align-items:center}
+.mic-btn{width:48px;height:48px;flex:none;border-radius:50%;background:var(--line);color:var(--mut);border:2px solid var(--line);cursor:pointer;font-size:20px;transition:.25s}
+.mic-btn:hover{border-color:var(--acc);color:var(--acc)}
+.mic-btn.listening{background:var(--rec);color:#fff;border-color:var(--rec);animation:pulse 1s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,8,68,.6)}70%{box-shadow:0 0 0 10px rgba(255,8,68,0)}100%{box-shadow:0 0 0 0 rgba(255,8,68,0)}}
+#chatInput{flex:1;min-width:0;padding:13px;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--ink);font-size:15px;outline:none}
+#chatInput:focus{border-color:var(--acc)}
+.send-btn{padding:13px 24px;background:var(--acc);color:var(--onacc);border:none;border-radius:10px;font-weight:700;font-size:15px;cursor:pointer}
+.send-btn:disabled{opacity:.5}
+.dots span{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--acc);animation:b 1s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,80%,100%{opacity:.25}40%{opacity:1}}
+@media (max-width:760px){
+ body{flex-direction:column}
+ .sidebar{width:100%;flex-direction:row;overflow-x:auto;overflow-y:hidden;padding:10px;border-left:0;border-bottom:1px solid var(--line);gap:6px;align-items:center}
+ .logo,.sec{display:none}.nav-btn{white-space:nowrap;padding:8px 12px}
+ .content{padding:12px}.chat-header p{display:none}.chat-header h1{font-size:19px}.msg-row{max-width:95%}
+}
+</style>
 </head>
 <body>
+<aside class="sidebar">
+  <div class="logo"><span>🤖</span> AI Tutor</div>
+  <button class="nav-btn active" data-act="chat">💬 اسألني أي شيء</button>
+  <div class="sec">الدروس</div>
+  <button class="nav-btn" data-lesson="method">🔬 أسلوب العلم</button>
+  <button class="nav-btn" data-lesson="genetics">🧬 الوراثة</button>
+  <button class="nav-btn" data-lesson="earth">🌋 الزلازل والبراكين</button>
+  <button class="nav-btn" data-lesson="chem">⚗️ التفاعلات الكيميائية</button>
+  <div class="sec">تدريب</div>
+  <button class="nav-btn" data-act="quiz">📝 اختبرني</button>
+</aside>
 
-    <aside class="sidebar">
-        <div class="logo"><span>🤖</span> AI Tutor</div>
-        <nav class="nav-menu">
-            <button class="nav-btn active">💬 المعلم الذكي</button>
-            <button class="nav-btn">📸 تحويل الصور لأسئلة</button>
-            <button class="nav-btn">📊 تحليل الأداء</button>
-        </nav>
-    </aside>
+<main class="content">
+  <div class="chat-header">
+    <div><h1>المعلم الذكي AI</h1><p>علوم الصف الثالث المتوسط · اكتب أو تكلم</p></div>
+    <div class="tools">
+      <button class="tool" id="voiceTog" aria-pressed="true" title="قراءة الردود بصوت عالٍ">🔊 الصوت</button>
+      <button class="tool" id="newBtn" title="محادثة جديدة">✨ جديد</button>
+    </div>
+  </div>
+  <div class="chat-container">
+    <div class="chat-box" id="chatBox"></div>
+    <div class="chips" id="chips"></div>
+    <div class="input-area">
+      <button id="micBtn" class="mic-btn" title="اضغط للتحدث" aria-label="المايك">🎤</button>
+      <input type="text" id="chatInput" placeholder="اكتب سؤالك هنا… مثلاً: اشرح لي درس الوراثة" autocomplete="off">
+      <button id="sendBtn" class="send-btn">إرسال</button>
+    </div>
+  </div>
+</main>
 
-    <main class="content">
-        <div class="chat-header">
-            <h1>المعلم الذكي AI</h1>
-            <p>اكتب أو استخدم المايك للتحدث مع المعلم الذكي.</p>
-        </div>
-        
-        <div class="chat-container">
-            <div class="chat-box" id="chatBox">
-                <div class="msg-row ai">
-                    <div class="msg-bubble">أهلاً بك يا بطل! 👋 أنا معلمك الذكي. اضغط على المايك وتكلم، أو اكتب سؤالك.</div>
-                </div>
-            </div>
-            
-            <div class="input-area">
-                <button id="micBtn" class="mic-btn" onclick="toggleMic()" title="اضغط للتحدث">🎤</button>
-                <input type="text" id="chatInput" placeholder="اكتب سؤالك هنا...">
-                <button onclick="sendMessage()" class="send-btn">إرسال</button>
-            </div>
-        </div>
-    </main>
+<script>
+const LESSONS={
+method:{title:'أسلوب العلم',kw:['أسلوب','اسلوب','منهج علمي','فرضية','ملاحظة','متغير'],
+text:`#### 🔬 درس أسلوب العلم
+أسلوب العلم هو الطريقة المنظمة التي يتبعها العلماء لحل المشكلات والإجابة عن الأسئلة.
 
-    <script>
-        const chatBox = document.getElementById('chatBox');
-        const chatInput = document.getElementById('chatInput');
-        const micBtn = document.getElementById('micBtn');
+**الخطوات بالترتيب:**
+- **الملاحظة:** نلاحظ شيئاً بحواسنا أو بالأجهزة.
+- **تحديد المشكلة:** نحوّل الملاحظة إلى سؤال قابل للاختبار.
+- **الفرضية:** إجابة مبدئية مقترحة نختبرها.
+- **التجربة:** نختبر الفرضية بتجربة مضبوطة.
+- **تحليل البيانات:** نرتب النتائج في جداول ورسوم.
+- **الاستنتاج:** نحدد هل الفرضية صحيحة أم لا.
+- **التواصل:** نشارك النتائج مع الآخرين.
 
-        let isListening = false;
-        let recognition = null;
+**المتغيرات في التجربة:**
+- **المستقل:** الذي نغيّره نحن.
+- **التابع:** الذي نقيسه ونراقب تأثره.
+- **الضابط (الثابت):** الذي نبقيه كما هو لتكون التجربة عادلة.
 
-        // إعداد التعرف على الصوت
-        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
-            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-            recognition = new SpeechRecognition();
-            recognition.lang = 'ar-SA';
-            recognition.continuous = false;
-            recognition.interimResults = false;
+**مثال:** هل يؤثر الضوء في نمو النبات؟ المستقل: كمية الضوء. التابع: طول النبات. الثوابت: نوع التربة وكمية الماء.
 
-            recognition.onstart = function() {
-                isListening = true;
-                micBtn.classList.add('listening');
-                micBtn.innerHTML = '🛑';
-            };
+**الخلاصة:** التجربة العادلة تغيّر شيئاً واحداً فقط وتثبّت الباقي.`,
+q:[{q:'ما المتغير الذي يغيّره الباحث بنفسه في التجربة؟',o:['التابع','المستقل','الضابط'],a:1,e:'المستقل هو الذي نغيّره، والتابع هو الذي نقيسه.'},
+{q:'ما الفرضية؟',o:['نتيجة نهائية مؤكدة','إجابة مبدئية قابلة للاختبار','جدول بيانات'],a:1,e:'الفرضية إجابة مقترحة نختبرها بالتجربة.'}]},
+genetics:{title:'الوراثة',kw:['وراثة','جينات','جين','كروموسوم','سائد','متنحي','بانيت','دنا','dna'],
+text:`#### 🧬 درس الوراثة
+الوراثة هي انتقال الصفات من الآباء إلى الأبناء، مثل لون العينين وشكل الشعر.
 
-            recognition.onresult = function(event) {
-                const transcript = event.results[0][0].transcript;
-                chatInput.value = transcript;
-                isListening = false;
-                micBtn.classList.remove('listening');
-                micBtn.innerHTML = '🎤';
-                sendMessage();
-            };
+**من يحمل الصفات؟**
+- **الجينات:** وحدات وراثية تتحكم بصفة معينة.
+- **الكروموسومات:** تراكيب داخل نواة الخلية تحمل الجينات، وهي مصنوعة من **DNA**.
+- في خلايا الإنسان **46 كروموسوماً** (23 زوجاً): نصفها من الأب ونصفها من الأم.
 
-            recognition.onerror = function(event) {
-                isListening = false;
-                micBtn.classList.remove('listening');
-                micBtn.innerHTML = '🎤';
-            };
+**الأليلات:** أشكال مختلفة للجين نفسه. لكل صفة أليلان، واحد من كل أب.
+- **السائد:** يظهر دائماً ونرمز له بحرف كبير (B).
+- **المتنحي:** يظهر فقط إذا غاب السائد ونرمز له بحرف صغير (b).
 
-            recognition.onend = function() {
-                isListening = false;
-                micBtn.classList.remove('listening');
-                micBtn.innerHTML = '🎤';
-            };
-        } else {
-            micBtn.style.display = 'none';
-        }
+**النمط الجيني والظاهري:**
+- **الجيني:** تركيب الأليلات مثل BB أو Bb أو bb.
+- **الظاهري:** الصفة التي نراها فعلاً.
+- **نقي:** أليلان متشابهان (BB أو bb). **هجين:** مختلفان (Bb).
 
-        function toggleMic() {
-            if (!recognition) return;
-            if (isListening) recognition.stop();
-            else recognition.start();
-        }
+**مربع بانيت:** جدول نتوقع به نتائج الزواج الوراثي.
+مثال: أب Bb × أم Bb ينتج 25% BB و50% Bb و25% bb، أي أن نسبة الصفة السائدة إلى المتنحية **3 : 1**.
 
-        // دالة النطق (تقرأ الردود)
-        function speakText(text) {
-            if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel(); 
-                // مسح الرموز التعبيرية
-                const cleanText = text.replace(/[\u{1F600}-\u{1F64F}\u{1F300}-\u{1F5FF}\u{1F680}-\u{1F6FF}\u{1F700}-\u{1F77F}\u{1F780}-\u{1F7FF}\u{1F800}-\u{1F8FF}\u{1F900}-\u{1F9FF}\u{1FA00}-\u{1FA6F}\u{1FA70}-\u{1FAFF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}]/gu, '');
-                
-                if (cleanText.trim() === '') return;
+**الخلاصة:** الصفات تنتقل عبر الجينات على الكروموسومات، والسائد يغطي المتنحي.`,
+q:[{q:'كم عدد كروموسومات الخلية الجسمية عند الإنسان؟',o:['23','46','64'],a:1,e:'46 كروموسوماً، أي 23 زوجاً.'},
+{q:'ما النمط الجيني Bb؟',o:['نقي سائد','نقي متنحٍ','هجين'],a:2,e:'أليلان مختلفان يعني هجين.'}]},
+earth:{title:'الزلازل والبراكين',kw:['زلزال','زلازل','بركان','براكين','صفائح','صهارة','حمم','ريختر'],
+text:`#### 🌋 درس الزلازل والبراكين
+**طبقات الأرض:** القشرة، ثم الوشاح (الستار)، ثم اللب الخارجي السائل، ثم اللب الداخلي الصلب.
 
-                const utterance = new SpeechSynthesisUtterance(cleanText);
-                utterance.lang = 'ar-SA';
-                utterance.rate = 0.9; 
-                utterance.pitch = 1.0;
-                window.speechSynthesis.speak(utterance);
-            }
-        }
+**الصفائح التكتونية:** القشرة وجزء من الوشاح العلوي مقسمة إلى قطع كبيرة تتحرك ببطء. أنواع حدودها:
+- **متباعدة:** تبتعد عن بعضها.
+- **متقاربة:** تتصادم.
+- **منزلقة:** تحتك جانبياً.
 
-        function sendMessage() {
-            const text = chatInput.value.trim();
-            if (text === '') return;
+**الزلازل:** اهتزازات تحدث عند تحرر طاقة متراكمة بين الصخور.
+- **البؤرة:** مكان بدء الزلزال تحت الأرض.
+- **المركز السطحي:** النقطة فوقها على السطح.
+- **الموجات:** الأولية P (الأسرع) ثم الثانوية S ثم السطحية (الأكثر تدميراً).
+- **السيزموغراف** يسجل الموجات، و**مقياس ريختر** يقدّر قوة الزلزال.
 
-            const userRow = document.createElement('div');
-            userRow.className = 'msg-row user';
-            userRow.innerHTML = `<div class="msg-bubble">${text}</div>`;
-            chatBox.appendChild(userRow);
-            chatInput.value = '';
+**البراكين:** فتحات في القشرة تخرج منها المواد المنصهرة.
+- **الصهارة (الماجما):** صخور منصهرة تحت الأرض.
+- **الحمم:** الصهارة بعد خروجها إلى السطح.
+- **الفوهة:** فتحة البركان.
+- **حزام النار** حول المحيط الهادئ فيه معظم البراكين والزلازل لأنه عند حدود صفائح نشطة.
 
-            const loadingRow = document.createElement('div');
-            loadingRow.className = 'msg-row ai';
-            loadingRow.innerHTML = `<div class="msg-bubble">جاري التفكير... ⏳</div>`;
-            chatBox.appendChild(loadingRow);
-            chatBox.scrollTop = chatBox.scrollHeight;
+**الخلاصة:** حركة الصفائح هي السبب الرئيس للزلازل والبراكين.`,
+q:[{q:'ما الصهارة بعد خروجها إلى سطح الأرض؟',o:['حمم','رماد','بؤرة'],a:0,e:'تسمى الصهارة حمماً عند خروجها للسطح.'},
+{q:'ما السبب الرئيس للزلازل؟',o:['الرياح','حركة الصفائح','المد والجزر'],a:1,e:'تحرك الصفائح يولد الإجهاد الذي يتحرر زلزالاً.'}]},
+chem:{title:'التفاعلات الكيميائية',kw:['تفاعل','كيميائي','متفاعلات','نواتج','معادلة','موازنة','حفظ الكتلة','حفاز'],
+text:`#### ⚗️ درس التفاعلات الكيميائية
+**التغير الكيميائي:** تتكون فيه مواد جديدة بخصائص مختلفة (مثل صدأ الحديد). أما **التغير الفيزيائي** فلا مادة جديدة فيه (مثل ذوبان الجليد).
 
-            setTimeout(() => {
-                chatBox.removeChild(loadingRow);
-                let reply = "";
-                const txt = text.toLowerCase();
+**دلائل حدوث تفاعل كيميائي:**
+- تغير اللون.
+- انطلاق غاز (فقاعات).
+- تكون راسب.
+- حرارة أو ضوء.
 
-                // قاعدة المعرفة
-                if (txt.includes('سلام') || txt.includes('مرحبا') || txt.includes('هلا') || txt.includes('السلام عليكم')) {
-                    reply = "وعليكم السلام ورحمة الله وبركاته! وش تبي تذاكر اليوم؟ (مثلاً: علوم)";
-                } 
-                else if (txt.includes('وراثة') || txt.includes('جينات')) {
-                    reply = "درس الوراثة في ثالث متوسط: هو انتقال الصفات من الآباء إلى الأبناء. المسؤول عن ذلك هو الجينات. مثلاً، لون عينيك جاء من جينات والديك.";
-                }
-                else if (txt.includes('أسلوب') || txt.includes('اسلوب')) {
-                    reply = "درس أسلوب العلم: هو الطريقة العلمية لحل المشكلات. خطواته: أولا الملاحظة، ثانيا الفرضية، ثالثا التجربة، رابعا تحليل البيانات، خامسا الاستنتاج.";
-                }
-                else if (txt.includes('زلازل') || txt.includes('براكين')) {
-                    reply = "درس الزلازل والبراكين: الزلازل بسبب تحرك الصفائح، والبراكين بسبب خروج الحمم من باطن الأرض.";
-                }
-                else if (txt.includes('علوم') || txt.includes('علم')) {
-                    reply = "منهج العلوم ثالث متوسط يشمل: أسلوب العلم، الزلازل والبراكين، الوراثة، والتفاعلات الكيميائية. اكتب اسم الدرس وسأشرحه لك فوراً.";
-                }
-                else {
-                    reply = "سؤال رائع! اكتب اسم المادة أو اسم الدرس عشان أشرحه لك فوراً.";
-                }
+**المعادلة الكيميائية:** **المتفاعلات ← النواتج**
+مثال: 2H₂ + O₂ ← 2H₂O (هيدروجين + أكسجين ينتجان ماء).
 
-                const aiRow = document.createElement('div');
-                aiRow.className = 'msg-row ai';
-                aiRow.innerHTML = `<div class="msg-bubble">${reply}</div>`;
-                chatBox.appendChild(aiRow);
-                chatBox.scrollTop = chatBox.scrollHeight;
+**قانون حفظ الكتلة:** كتلة المتفاعلات = كتلة النواتج، فلا تفنى المادة ولا تُستحدث. لذلك نوازن المعادلة ليتساوى عدد كل ذرة في الطرفين.
 
-                // تشغيل الصوت
-                speakText(reply);
+**أنواع حسب الطاقة:**
+- **طاردة للحرارة:** تطلق حرارة (الاحتراق).
+- **ماصة للحرارة:** تمتص حرارة (الكمادة الباردة).
 
-            }, 1000); 
-        }
+**سرعة التفاعل تزيد بـ:** رفع الحرارة، زيادة التركيز، زيادة مساحة السطح (سحق المادة)، وإضافة **حفاز**.
 
-        chatInput.addEventListener('keypress', e => { 
-            if (e.key === 'Enter') sendMessage(); 
-        });
-    </script>
+**الخلاصة:** في التفاعل الكيميائي تُعاد ترتيب الذرات فقط ولا تضيع.`,
+q:[{q:'أي مما يلي دليل على تفاعل كيميائي؟',o:['تغير الحجم فقط','انطلاق غاز','تمزيق ورقة'],a:1,e:'تصاعد الغاز دليل على تكوّن مادة جديدة.'},
+{q:'ماذا ينص قانون حفظ الكتلة؟',o:['الكتلة تزيد بعد التفاعل','كتلة المتفاعلات تساوي كتلة النواتج','الكتلة تقل بعد التفاعل'],a:1,e:'لا تفنى المادة ولا تُستحدث في التفاعل.'}]}
+};
+const $=id=>document.getElementById(id);
+const chatBox=$('chatBox'),input=$('chatInput'),micBtn=$('micBtn'),sendBtn=$('sendBtn'),chips=$('chips');
+let history=[],voiceOn=true,busy=false,sample=null,dict=null,quizQ=[],quizI=0,score=0;
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function md(s){return esc(s).replace(/^#### (.*)$/gm,'<h4>$1</h4>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/^- (.*)$/gm,'• $1').replace(/\n(?!<h4>)/g,'<br>').replace(/<\/h4><br>/g,'</h4>')}
+function addMsg(who,text,rich){const r=document.createElement('div');r.className='msg-row '+who;const b=document.createElement('div');b.className='msg-bubble';if(rich)b.innerHTML=md(text);else b.textContent=text;r.appendChild(b);chatBox.appendChild(r);scroll();return b}
+function scroll(){chatBox.scrollTop=chatBox.scrollHeight}
+function addSpeakBtn(b,text){const x=document.createElement('button');x.className='speak';x.textContent='🔊 اسمع';x.onclick=()=>speak(text,true);b.appendChild(x)}
+function setChips(list){chips.innerHTML='';list.forEach(t=>{const c=document.createElement('button');c.className='chip';c.textContent=t;c.onclick=()=>{input.value=t;send()};chips.appendChild(c)})}
+const HOME=['اشرح لي درس الوراثة','ما خطوات أسلوب العلم؟','كيف تحدث الزلازل؟','اختبرني'];
+
+/* ===== الصوت: نطق بجمل متتابعة ===== */
+let voices=[];
+function loadVoices(){voices=speechSynthesis.getVoices()}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+function speak(text,force){
+  if(!('speechSynthesis' in window)||(!voiceOn&&!force))return;
+  speechSynthesis.cancel();
+  const clean=text.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,'').replace(/[*#•]/g,'').replace(/[A-Za-z]{1,2}₂/g,'').trim();
+  const parts=clean.split(/(?<=[.!؟?:\n])\s*/).filter(p=>p.trim().length>1);
+  const v=voices.find(x=>/^ar[-_]SA/i.test(x.lang))||voices.find(x=>/^ar/i.test(x.lang));
+  parts.forEach(p=>{const u=new SpeechSynthesisUtterance(p);u.lang='ar-SA';if(v)u.voice=v;u.rate=.95;speechSynthesis.speak(u)})
+}
+$('voiceTog').onclick=e=>{voiceOn=!voiceOn;e.currentTarget.setAttribute('aria-pressed',voiceOn);e.currentTarget.textContent=voiceOn?'🔊 الصوت':'🔇 الصوت';if(!voiceOn)speechSynthesis.cancel()};
+
+/* ===== المايك: dictation إن توفر وإلا التعرف المتصفحي ===== */
+let rec=null,listening=false;
+function micState(on){listening=on;micBtn.classList.toggle('listening',on);micBtn.textContent=on?'🛑':'🎤'}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){rec=new SR();rec.lang='ar-SA';rec.interimResults=true;rec.continuous=false;
+  rec.onstart=()=>micState(true);rec.onend=()=>{micState(false);if(input.value.trim()&&rec._final)send()};
+  rec.onerror=()=>micState(false);
+  rec.onresult=e=>{let t='';rec._final=false;for(const r of e.results){t+=r[0].transcript;if(r.isFinal)rec._final=true}input.value=t}}
+try{window.claude&&claude.use('dictation').then(d=>{if(!d)return;dict=d;
+  d.onPartial(({text})=>{input.value=(dict._base||'')+text});
+  d.onFinal(({text})=>{dict._base=(dict._base||'')+text+' ';input.value=dict._base});
+  d.onState(({state})=>{micState(state==='listening');if(state==='idle'&&input.value.trim()&&dict._go){dict._go=false;send()}});
+  micBtn.style.display=''}).catch(()=>{})}catch(e){}
+if(!SR)micBtn.style.display='none';
+micBtn.onclick=()=>{
+  speechSynthesis&&speechSynthesis.cancel();
+  if(dict){if(listening){dict._go=true;dict.stop().catch(()=>{})}else{dict._base='';input.value='';dict.start().catch(()=>{})}return}
+  if(!rec)return;listening?rec.stop():(input.value='',rec.start())
+};
+
+/* ===== المعلم الذكي ===== */
+function findLesson(t){for(const k in LESSONS)if(LESSONS[k].kw.some(w=>t.includes(w)))return k;return null}
+function lessonOf(t){const k=findLesson(t);return k?LESSONS[k].text:''}
+function localReply(t){
+  if(/سلام|مرحبا|هلا|اهلا|أهلا/.test(t))return 'وعليكم السلام ورحمة الله! 👋 وش تبي نذاكر اليوم؟ اختر درساً من القائمة أو اكتب اسمه.';
+  const k=findLesson(t);if(k)return LESSONS[k].text;
+  if(/علوم|علم|منهج|دروس/.test(t))return 'منهج علوم ثالث متوسط في هذا المعلم:\n- **أسلوب العلم**\n- **الوراثة**\n- **الزلازل والبراكين**\n- **التفاعلات الكيميائية**\nاكتب اسم الدرس وأشرحه لك كاملاً.';
+  return 'أنا متخصص في علوم الصف الثالث المتوسط. اكتب اسم درس مثل: الوراثة، الزلازل، التفاعلات الكيميائية، أو أسلوب العلم.'
+}
+const SYS=`أنت "المعلم الذكي"، معلم علوم لطلاب الصف الثالث المتوسط في السعودية.
+القواعد:
+- اشرح بعربية بسيطة وودودة بلهجة مفهومة، وخاطب الطالب مباشرة.
+- إذا طلب الطالب درساً فاشرحه كاملاً فوراً دون أن تسأله أسئلة قبل الشرح: مقدمة قصيرة، النقاط الأساسية، مثال من الحياة، خلاصة، ثم سؤالان سريعان للتأكد.
+- إذا سأل سؤالاً محدداً فأجب عنه بإيجاز ووضوح ثم اربطه بالدرس.
+- لا تتجاوز علوم الثالث المتوسط؛ إن سأل عن شيء آخر فاعتذر بلطف ووجّهه للعلوم.
+- لا تخترع أرقام صفحات أو معلومات غير متأكد منها.
+- استخدم **للعريض** و"- " للنقاط، ولا تستخدم جداول ولا رموز # أو الكود.
+- ابدأ بجملة تشجيع قصيرة مناسبة.`;
+async function ask(text){
+  const ctx=lessonOf(text);
+  const convo=history.slice(-8).map(m=>(m.r==='u'?'الطالب: ':'المعلم: ')+m.t).join('\n');
+  const prompt=SYS+(ctx?'\n\nمرجع الدرس المعتمد (التزم به):\n'+ctx:'')+'\n\nالمحادثة حتى الآن:\n'+convo+'\n\nرد الآن على آخر رسالة من الطالب.';
+  return prompt
+}
+async function send(){
+  const text=input.value.trim();if(!text||busy)return;
+  if(/^(اختبرني|اختبار|quiz)/i.test(text)){input.value='';addMsg('user',text);startQuiz();return}
+  speechSynthesis&&speechSynthesis.cancel();
+  addMsg('user',text);history.push({r:'u',t:text});input.value='';busy=true;sendBtn.disabled=true;chips.innerHTML='';
+  const bub=addMsg('ai','');bub.innerHTML='<span class="dots"><span></span><span></span><span></span></span>';
+  let reply='',ok=false;
+  if(sample){
+    try{
+      const res=await sample(await ask(text),{cache:false,onText:({text:t})=>{reply=t;bub.innerHTML=md(t);scroll()}});
+      reply=res.text||reply;ok=!!reply.trim()
+    }catch(e){ok=!!reply.trim();if(e&&e.code==='not_granted')sample=null}
+  }
+  if(!ok){await new Promise(r=>setTimeout(r,500));reply=localReply(text)}
+  bub.innerHTML=md(reply);addSpeakBtn(bub,reply);scroll();
+  history.push({r:'a',t:reply});speak(reply);
+  busy=false;sendBtn.disabled=false;setChips(['اختبرني','اشرح لي أكثر','أعطني مثالاً']);input.focus()
+}
+
+/* ===== الدروس والاختبار ===== */
+function showLesson(k){
+  speechSynthesis&&speechSynthesis.cancel();
+  addMsg('user','اشرح لي درس '+LESSONS[k].title);
+  const b=addMsg('ai',LESSONS[k].text,true);addSpeakBtn(b,LESSONS[k].text);
+  history.push({r:'u',t:'اشرح لي درس '+LESSONS[k].title},{r:'a',t:LESSONS[k].text});
+  speak(LESSONS[k].text);setChips(['اختبرني','أعطني مثالاً','بسّطها أكثر'])
+}
+function startQuiz(){
+  quizQ=Object.values(LESSONS).flatMap(l=>l.q).sort(()=>Math.random()-.5).slice(0,5);quizI=0;score=0;chips.innerHTML='';nextQ()
+}
+function nextQ(){
+  if(quizI>=quizQ.length){const m=score===quizQ.length?'ممتاز يا بطل! 🏆':score>=3?'جميل، قريب من الإتقان! 👏':'لا بأس، راجع الدروس وجرّب مرة ثانية 💪';
+    addMsg('ai','نتيجتك: **'+score+' من '+quizQ.length+'**\n'+m,true);speak('نتيجتك '+score+' من '+quizQ.length+'. '+m);setChips(HOME);return}
+  const q=quizQ[quizI],b=addMsg('ai','');b.innerHTML='<b>سؤال '+(quizI+1)+' من '+quizQ.length+'</b><br>'+esc(q.q);
+  const box=document.createElement('div');box.className='opts';
+  q.o.forEach((o,i)=>{const x=document.createElement('button');x.className='opt';x.textContent=o;x.onclick=()=>{
+    box.querySelectorAll('button').forEach(y=>y.disabled=true);
+    const good=i===q.a;if(good)score++;x.classList.add(good?'right':'wrong');box.children[q.a].classList.add('right');
+    const f=document.createElement('div');f.style.marginTop='8px';f.textContent=(good?'✅ أحسنت! ':'❌ ليست صحيحة. ')+q.e;b.appendChild(f);
+    speak((good?'أحسنت. ':'ليست صحيحة. ')+q.e);scroll();quizI++;setTimeout(nextQ,1800)};box.appendChild(x)});
+  b.appendChild(box);speak(q.q);scroll()
+}
+
+/* ===== ربط الواجهة ===== */
+function reset(){speechSynthesis&&speechSynthesis.cancel();chatBox.innerHTML='';history=[];
+  addMsg('ai','أهلاً بك يا بطل! 👋 أنا معلمك الذكي لعلوم الصف الثالث المتوسط. اختر درساً من القائمة، أو اضغط المايك وتكلم، أو اكتب سؤالك وأشرحه لك فوراً.');setChips(HOME)}
+document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.nav-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+  if(b.dataset.lesson)showLesson(b.dataset.lesson);else if(b.dataset.act==='quiz'){addMsg('user','اختبرني');startQuiz()}else input.focus()});
+$('newBtn').onclick=reset;sendBtn.onclick=send;
+input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)send()});
+try{window.claude&&claude.use('sample').then(s=>{sample=s}).catch(()=>{})}catch(e){}
+reset();
+</script>
 </body>
 </html>
