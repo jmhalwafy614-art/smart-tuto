@@ -9,20 +9,17 @@
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
         body { background-color: #0f1115; color: #fff; display: flex; height: 100vh; overflow: hidden; }
         
-        /* القائمة الجانبية (يمين) */
         .sidebar { width: 280px; background-color: #15171e; border-left: 1px solid #1f2229; padding: 30px 20px; display: flex; flex-direction: column; order: 2; }
         .logo { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 40px; color: #00f2fe; font-size: 24px; font-weight: 700; }
         .nav-menu { display: flex; flex-direction: column; gap: 12px; }
         .nav-btn { background: transparent; border: 1px solid transparent; color: #8b929e; padding: 15px; border-radius: 10px; cursor: pointer; text-align: right; font-size: 15px; font-weight: 600; transition: 0.3s; }
-        .nav-btn:hover, .nav-btn.active { background-color: #1a2b36; border: 1px solid #00f2fe; color: #00f2fe; }
+        .nav-btn.active { background-color: #1a2b36; border: 1px solid #00f2fe; color: #00f2fe; }
 
-        /* المحتوى (يسار) */
         .content { flex: 1; display: flex; flex-direction: column; height: 100vh; padding: 30px; order: 1; }
         .chat-header { margin-bottom: 20px; text-align: center; }
         .chat-header h1 { font-size: 32px; font-weight: 700; margin-bottom: 5px; }
         .chat-header p { color: #8b929e; font-size: 15px; }
 
-        /* المحادثة */
         .chat-container { flex: 1; display: flex; flex-direction: column; background-color: #15171e; border-radius: 15px; border: 1px solid #1f2229; overflow: hidden; }
         .chat-box { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; }
         .msg-row { display: flex; max-width: 80%; }
@@ -32,7 +29,6 @@
         .ai .msg-bubble { background-color: #1a2b36; border: 1px solid rgba(0, 242, 254, 0.2); color: #e0faff; }
         .user .msg-bubble { background-color: #00f2fe; color: #000; font-weight: 600; }
 
-        /* خانة الإدخال (تحت) */
         .input-area { display: flex; padding: 15px; background-color: #0d0f17; border-top: 1px solid #1f2229; gap: 10px; align-items: center; }
         #chatInput { flex: 1; padding: 15px; background-color: #15171e; border: 1px solid #1f2229; border-radius: 10px; color: #fff; font-size: 15px; outline: none; }
         #chatInput:focus { border-color: #00f2fe; }
@@ -53,7 +49,7 @@
     <main class="content">
         <div class="chat-header">
             <h1>المعلم الذكي AI</h1>
-            <p>اسألني عن أي شي في منهج ثالث متوسط، وسأشرحه لك فوراً.</p>
+            <p>اسألني عن أي شي في المنهج، وسأشرحه لك فوراً.</p>
         </div>
         
         <div class="chat-container">
@@ -64,7 +60,7 @@
             </div>
             
             <div class="input-area">
-                <input type="text" id="chatInput" placeholder="اكتب سؤالك هنا... (مثلاً: السلام عليكم، أو شرح رياضيات)">
+                <input type="text" id="chatInput" placeholder="اكتب سؤالك هنا... (مثلاً: السلام عليكم)">
                 <button onclick="sendMessage()" class="send-btn">إرسال</button>
             </div>
         </div>
@@ -74,76 +70,78 @@
         const chatBox = document.getElementById('chatBox');
         const chatInput = document.getElementById('chatInput');
         
-        function sendMessage() {
+        async function sendMessage() {
             const text = chatInput.value.trim();
             if (text === '') return;
 
-            // 1. إضافة رسالة الطالب
+            // عرض رسالة الطالب
             const userRow = document.createElement('div');
             userRow.className = 'msg-row user';
             userRow.innerHTML = `<div class="msg-bubble">${text}</div>`;
             chatBox.appendChild(userRow);
             chatInput.value = '';
 
-            // 2. إضافة مؤشر التفكير
+            // عرض "جاري التفكير"
             const loadingRow = document.createElement('div');
             loadingRow.className = 'msg-row ai';
             loadingRow.innerHTML = `<div class="msg-bubble">جاري التفكير... ⏳</div>`;
             chatBox.appendChild(loadingRow);
             chatBox.scrollTop = chatBox.scrollHeight;
 
-            // 3. الرد الذكي
-            setTimeout(() => {
+            // نطلب المفتاح من المتصفح (يُحفظ مرة واحدة في جهازك)
+            let apiKey = localStorage.getItem("user_api_key");
+            if (!apiKey) {
+                apiKey = prompt("🔑 يرجى إدخال مفتاح OpenRouter لتشغيل المعلم الذكي:");
+                if (apiKey) {
+                    localStorage.setItem("user_api_key", apiKey);
+                } else {
+                    chatBox.removeChild(loadingRow);
+                    return; // إذا ما دخل مفتاح، يوقف
+                }
+            }
+
+            try {
+                // الاتصال بالذكاء الاصطناعي الحقيقي باستخدام مفتاح المستخدم
+                const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+                    method: "POST",
+                    headers: {
+                        "Authorization": `Bearer ${apiKey}`,
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        "model": "meta-llama/llama-3-8b-instruct:free",
+                        "messages": [
+                            {"role": "system", "content": "أنت معلم ذكي للصف الثالث المتوسط في السعودية. أجب على الطالب باللغة العربية، بأسلوب مبسط، ولطيف. إذا سلم عليك الطالب، رد عليه بالترحيب. اشرح أي درس يطلبه."},
+                            {"role": "user", "content": text}
+                        ]
+                    })
+                });
+
+                const data = await response.json();
                 chatBox.removeChild(loadingRow);
-                let reply = "";
-                const txt = text.toLowerCase();
 
-                // --- التحية ---
-                if (txt.includes('سلام') || txt.includes('مرحبا') || txt.includes('هلا') || txt.includes('صباح') || txt.includes('مساء')) {
-                    reply = "وعليكم السلام ورحمة الله وبركاته! 🌟 أهلاً بك يا بطل. أنا معلمك الذكي، جاهز أشرح لك أي درس في ثالث متوسط. عن أي مادة تريد أن نبدأ؟ (العلوم، الرياضيات، الإنجليزي، الدراسات، أو الحاسب)";
-                } 
-                // --- مادة العلوم ---
-                else if (txt.includes('علوم') || txt.includes('علم')) {
-                    if (txt.includes('وراثة') || txt.includes('جينات')) {
-                        reply = "🧬 درس (الوراثة): الجينات هي التي تحمل الصفات من الآباء إلى الأبناء. DNA هو الحمض النووي الذي يحتوي على هذه التعليمات. هل تريد أن أشرح لك كيف تنتقل صفة العيون؟";
-                    } else if (txt.includes('تفاعل') || txt.includes('كيمياء') || txt.includes('ذرة')) {
-                        reply = "🧪 درس (التفاعلات الكيميائية): هي عملية يتم فيها تكسير روابط بين الذرات لتكوين مواد جديدة. مثل صدأ الحديد أو احتراق الخشب. هل تريد مثالاً آخر؟";
-                    } else if (txt.includes('زلازل') || txt.includes('براكين')) {
-                        reply = "🌍 درس (الزلازل والبراكين): الزلازل تحدث بسبب تحرك الصفائح الأرضية، والبراكين بسبب خروج الحمم من باطن الأرض. هل تريد معرفة الفرق بينهما؟";
-                    } else if (txt.includes('أسلوب') || txt.includes('اول درس')) {
-                        reply = "🔬 أول درس في علوم ثالث متوسط هو: (أسلوب العلم). يتحدث عن خطوات الطريقة العلمية (الملاحظة، الفرضية، التجربة). هل تريد شرح أي خطوة؟";
-                    } else {
-                        reply = "📙 منهج العلوم (ثالث متوسط) يشمل: أسلوب العلم، الزلازل والبراكين، الوراثة، والتفاعلات الكيميائية. عن أي درس تريد أن نتحدث؟";
-                    }
-                }
-                // --- مادة الرياضيات ---
-                else if (txt.includes('رياضيات') || txt.includes('حساب') || txt.includes('معادلة')) {
-                    reply = "📐 مادة الرياضيات (ثالث متوسط): ندرس فيها المعادلات الخطية، وحل أنظمة المعادلات، والهندسة التحليلية. إذا كان لديك معادلة صعبة، اكتبها لي وسأساعدك في حلها خطوة بخطوة!";
-                }
-                // --- مادة الإنجليزي ---
-                else if (txt.includes('انجليزي') || txt.includes('english') || txt.includes('إنجليزي')) {
-                    reply = "🇬🇧 مادة الإنجليزية (ثالث متوسط): نركز على القواعد (Grammar) مثل الأزمنة (Present Perfect, Past Simple)، والمفردات (Vocabulary)، وكتابة الفقرات (Writing). هل تريد شرح قاعدة معينة؟";
-                }
-                // --- مادة الدراسات الاجتماعية ---
-                else if (txt.includes('دراسات') || txt.includes('اجتماعيات') || txt.includes('تاريخ') || txt.includes('جغرافيا')) {
-                    reply = "🗺️ مادة الدراسات الاجتماعية (ثالث متوسط): ندرس فيها تاريخ المملكة، والجغرافيا، والأنظمة. مثلاً: درس (توحيد المملكة العربية السعودية) أو (الموارد الطبيعية). عن أي شي تريد أن نتحدث؟";
-                }
-                // --- مادة الحاسب ---
-                else if (txt.includes('حاسب') || txt.includes('كمبيوتر') || txt.includes('برمجة')) {
-                    reply = "💻 مادة الحاسب (ثالث متوسط): نتعلم فيها البرمجة (مثل بايثون أو سكراتش)، وأساسيات الشبكات، والأمن السيبراني. هذا التطبيق نفسه مبني بلغات الويب! هل تريد أن أعلمك كيف تبرمج؟";
-                }
-                // --- رد عام ---
-                else {
-                    reply = "💡 سؤال رائع! أنا مبرمج عشان أساعدك في مواد ثالث متوسط. اكتب اسم المادة (علوم، رياضيات، إنجليزي، دراسات، حاسب) وسأشرح لك أهم الدروس فيها.";
+                if (data.choices && data.choices.length > 0 && data.choices[0].message) {
+                    const reply = data.choices[0].message.content;
+                    const aiRow = document.createElement('div');
+                    aiRow.className = 'msg-row ai';
+                    aiRow.innerHTML = `<div class="msg-bubble">${reply}</div>`;
+                    chatBox.appendChild(aiRow);
+                } else {
+                    const errorRow = document.createElement('div');
+                    errorRow.className = 'msg-row ai';
+                    errorRow.innerHTML = `<div class="msg-bubble" style="color:#ff5e5e;">⚠️ تأكد من صحة المفتاح أو من اتصالك.</div>`;
+                    chatBox.appendChild(errorRow);
                 }
 
-                // إضافة الرد النهائي
-                const aiRow = document.createElement('div');
-                aiRow.className = 'msg-row ai';
-                aiRow.innerHTML = `<div class="msg-bubble">${reply}</div>`;
-                chatBox.appendChild(aiRow);
-                chatBox.scrollTop = chatBox.scrollHeight;
-            }, 1000); // تأخير ثانية عشان يبين كأنه يفكر
+            } catch (error) {
+                chatBox.removeChild(loadingRow);
+                const errorRow = document.createElement('div');
+                errorRow.className = 'msg-row ai';
+                errorRow.innerHTML = `<div class="msg-bubble" style="color:#ff5e5e;">⚠️ خطأ في الاتصال بالإنترنت.</div>`;
+                chatBox.appendChild(errorRow);
+            }
+            
+            chatBox.scrollTop = chatBox.scrollHeight;
         }
 
         chatInput.addEventListener('keypress', e => { 
