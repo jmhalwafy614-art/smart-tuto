@@ -55,12 +55,12 @@
         <div class="chat-container">
             <div class="chat-box" id="chatBox">
                 <div class="msg-row ai">
-                    <div class="msg-bubble">أهلاً بك يا بطل! 👋 أنا معلمك الذكي. كيف أقدر أساعدك في دراستك اليوم؟ (جرب تكتب: السلام عليكم)</div>
+                    <div class="msg-bubble">أهلاً بك يا بطل! 👋 أنا معلمك الذكي. كيف أقدر أساعدك في دراستك اليوم؟</div>
                 </div>
             </div>
             
             <div class="input-area">
-                <input type="text" id="chatInput" placeholder="اكتب سؤالك هنا...">
+                <input type="text" id="chatInput" placeholder="اكتب سؤالك هنا... (مثلاً: السلام عليكم)">
                 <button onclick="sendMessage()" class="send-btn">إرسال</button>
             </div>
         </div>
@@ -74,64 +74,67 @@
             const text = chatInput.value.trim();
             if (text === '') return;
 
-            // إضافة رسالة المستخدم
             const userRow = document.createElement('div');
             userRow.className = 'msg-row user';
             userRow.innerHTML = `<div class="msg-bubble">${text}</div>`;
             chatBox.appendChild(userRow);
             chatInput.value = '';
 
-            // إضافة مؤشر "جاري التفكير"
             const loadingRow = document.createElement('div');
             loadingRow.className = 'msg-row ai';
             loadingRow.innerHTML = `<div class="msg-bubble">جاري التفكير... ⏳</div>`;
             chatBox.appendChild(loadingRow);
             chatBox.scrollTop = chatBox.scrollHeight;
 
-            // الرد الذكي المبرمج
             setTimeout(() => {
                 chatBox.removeChild(loadingRow);
                 let reply = "";
                 const txt = text.toLowerCase();
 
-                // 1. التحية
-                if (txt.includes('سلام') || txt.includes('مرحبا') || txt.includes('هلا') || txt.includes('صباح') || txt.includes('مساء') || txt.includes('السلام عليكم')) {
-                    reply = "وعليكم السلام ورحمة الله وبركاته! 🌟 أهلاً بك يا بطل. أنا جاهز أشرح لك أي درس في ثالث متوسط. عن أي مادة تريد أن نبدأ؟ (علوم، رياضيات، إنجليزي، دراسات، حاسب)";
+                // --- التحية ---
+                if (txt.includes('سلام') || txt.includes('مرحبا') || txt.includes('هلا') || txt.includes('السلام عليكم')) {
+                    reply = "وعليكم السلام ورحمة الله وبركاته! 🌟 أهلاً بك. عن أي مادة تريد أن نبدأ؟ (علوم، رياضيات، إنجليزي، دراسات، حاسب)";
                 } 
-                // 2. العلوم
+                // --- مادة العلوم ---
                 else if (txt.includes('علوم') || txt.includes('علم')) {
-                    if (txt.includes('وراثة') || txt.includes('جينات')) {
-                        reply = "🧬 درس (الوراثة): الجينات هي التي تحمل الصفات من الآباء إلى الأبناء. DNA هو الحمض النووي المسؤول عن ذلك. هل تريد شرح كيف تنتقل صفة العيون؟";
-                    } else if (txt.includes('تفاعل') || txt.includes('كيمياء') || txt.includes('ذرة')) {
+                    // درس أسلوب العلم
+                    if (txt.includes('أسلوب') || txt.includes('اسلوب')) {
+                        reply = "🔬 درس (أسلوب العلم) في ثالث متوسط: هو الطريقة التي يستخدمها العلماء لحل المشكلات. خطواته هي: 1. الملاحظة. 2. صياغة الفرضية. 3. التجربة. 4. تحليل البيانات. 5. الاستنتاج. هل تريد شرح أي خطوة بالتفصيل؟";
+                    } 
+                    // درس الوراثة
+                    else if (txt.includes('وراثة') || txt.includes('جينات')) {
+                        reply = "🧬 درس (الوراثة) في ثالث متوسط: هو انتقال الصفات من الآباء إلى الأبناء. المسؤول عن ذلك هو الجينات (DNA). مثلاً، لون عينيك جاء من جينات والديك. هل تريد شرح كيف تنتقل الصفات؟";
+                    }
+                    // درس الزلازل والبراكين
+                    else if (txt.includes('زلازل') || txt.includes('براكين')) {
+                        reply = "🌍 درس (الزلازل والبراكين): الزلازل تحدث بسبب تحرك الصفائح الأرضية، والبراكين بسبب خروج الحمم من باطن الأرض. هل تريد معرفة الفرق بينهما؟";
+                    }
+                    // درس التفاعلات الكيميائية
+                    else if (txt.includes('تفاعل') || txt.includes('كيمياء') || txt.includes('ذرة')) {
                         reply = "🧪 درس (التفاعلات الكيميائية): هي عملية تكسير روابط بين الذرات لتكوين مواد جديدة. مثل صدأ الحديد أو احتراق الخشب. هل تريد مثالاً آخر؟";
-                    } else if (txt.includes('زلازل') || txt.includes('براكين')) {
-                        reply = "🌍 درس (الزلازل والبراكين): الزلازل تحدث بسبب تحرك الصفائح الأرضية، والبراكين بسبب خروج الحمم من باطن الأرض.";
-                    } else {
-                        reply = "📙 منهج العلوم (ثالث متوسط) يشمل: أسلوب العلم، الزلازل والبراكين، الوراثة، والتفاعلات الكيميائية. عن أي درس تريد أن نتحدث؟";
+                    }
+                    else {
+                        reply = "📙 منهج العلوم يشمل: أسلوب العلم، الزلازل والبراكين، الوراثة، والتفاعلات الكيميائية. اكتب اسم الدرس الذي تريده وسأشرحه فوراً.";
                     }
                 }
-                // 3. الرياضيات
-                else if (txt.includes('رياضيات') || txt.includes('حساب') || txt.includes('معادلة')) {
-                    reply = "📐 مادة الرياضيات (ثالث متوسط): ندرس فيها المعادلات الخطية، وحل أنظمة المعادلات، والهندسة التحليلية. إذا كان لديك معادلة صعبة، اكتبها لي وسأساعدك في حلها خطوة بخطوة!";
+                // --- باقي المواد ---
+                else if (txt.includes('رياضيات') || txt.includes('حساب')) {
+                    reply = "📐 مادة الرياضيات (ثالث متوسط): ندرس المعادلات الخطية، وحل أنظمة المعادلات، والهندسة التحليلية. إذا كان لديك معادلة صعبة، اكتبها لي!";
                 }
-                // 4. الإنجليزي
-                else if (txt.includes('انجليزي') || txt.includes('english') || txt.includes('إنجليزي')) {
-                    reply = "🇬🇧 مادة الإنجليزية (ثالث متوسط): نركز على القواعد (Grammar) مثل الأزمنة (Present Perfect, Past Simple)، والمفردات (Vocabulary). هل تريد شرح قاعدة معينة؟";
+                else if (txt.includes('انجليزي') || txt.includes('english')) {
+                    reply = "🇬🇧 مادة الإنجليزية (ثالث متوسط): نركز على القواعد (Grammar) والمفردات (Vocabulary). هل تريد شرح قاعدة معينة؟";
                 }
-                // 5. الدراسات الاجتماعية
-                else if (txt.includes('دراسات') || txt.includes('اجتماعيات') || txt.includes('تاريخ') || txt.includes('جغرافيا')) {
-                    reply = "🗺️ مادة الدراسات الاجتماعية (ثالث متوسط): ندرس فيها تاريخ المملكة، والجغرافيا، والأنظمة. مثلاً درس (توحيد المملكة العربية السعودية) أو (الموارد الطبيعية).";
+                else if (txt.includes('دراسات') || txt.includes('اجتماعيات') || txt.includes('تاريخ')) {
+                    reply = "🗺️ مادة الدراسات الاجتماعية (ثالث متوسط): ندرس تاريخ المملكة، والجغرافيا، والأنظمة. عن أي شي تريد أن نتحدث؟";
                 }
-                // 6. الحاسب
                 else if (txt.includes('حاسب') || txt.includes('كمبيوتر') || txt.includes('برمجة')) {
-                    reply = "💻 مادة الحاسب (ثالث متوسط): نتعلم فيها البرمجة (مثل بايثون أو سكراتش)، وأساسيات الشبكات. هذا التطبيق نفسه مبني بلغات الويب!";
+                    reply = "💻 مادة الحاسب (ثالث متوسط): نتعلم البرمجة وأساسيات الشبكات. هذا التطبيق نفسه مبني بلغات الويب!";
                 }
-                // 7. رد عام
+                // --- الرد الافتراضي ---
                 else {
                     reply = "💡 سؤال رائع! اكتب اسم المادة (علوم، رياضيات، إنجليزي، دراسات، حاسب) عشان أشرح لك أهم الدروس فيها.";
                 }
 
-                // إضافة الرد النهائي
                 const aiRow = document.createElement('div');
                 aiRow.className = 'msg-row ai';
                 aiRow.innerHTML = `<div class="msg-bubble">${reply}</div>`;
