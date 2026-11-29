@@ -29,10 +29,8 @@
         .ai .msg-bubble { background-color: #1a2b36; border: 1px solid rgba(0, 242, 254, 0.2); color: #e0faff; }
         .user .msg-bubble { background-color: #00f2fe; color: #000; font-weight: 600; }
 
-        /* منطقة الإدخال */
         .input-area { display: flex; padding: 15px; background-color: #0d0f17; border-top: 1px solid #1f2229; gap: 10px; align-items: center; }
         
-        /* زر المايك */
         .mic-btn { 
             width: 50px; height: 50px; border-radius: 50%; 
             background-color: #1f2229; color: #8b929e; 
@@ -74,7 +72,7 @@
         <div class="chat-container">
             <div class="chat-box" id="chatBox">
                 <div class="msg-row ai">
-                    <div class="msg-bubble">أهلاً بك! 👋 أنا معلمك الذكي. اضغط على المايك وتكلم، أو اكتب سؤالك.</div>
+                    <div class="msg-bubble">أهلاً بك يا بطل! 👋 أنا معلمك الذكي. اضغط على المايك وتكلم، أو اكتب سؤالك.</div>
                 </div>
             </div>
             
@@ -91,13 +89,10 @@
         const chatInput = document.getElementById('chatInput');
         const micBtn = document.getElementById('micBtn');
 
-        // المفتاح السري (يُطلب أول مرة فقط)
-        let apiKey = localStorage.getItem('openrouterKey') || '';
-
-        // إعداد التعرف على الصوت
         let isListening = false;
         let recognition = null;
 
+        // إعداد التعرف على الصوت
         if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
             const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
             recognition = new SpeechRecognition();
@@ -117,7 +112,7 @@
                 isListening = false;
                 micBtn.classList.remove('listening');
                 micBtn.innerHTML = '🎤';
-                sendMessage(); // إرسال تلقائي بعد التحدث
+                sendMessage();
             };
 
             recognition.onerror = function(event) {
@@ -141,23 +136,27 @@
             else recognition.start();
         }
 
-        // دالة نطق النص العربي (اختياري - لو حبيت تخليه يقرأ)
+        // دالة النطق (تقوم بمسح الإيموجي والرموز)
         function speakText(text) {
             if ('speechSynthesis' in window) {
                 window.speechSynthesis.cancel(); 
-                const cleanText = text.replace(/[\u{1F600}-\u{1F64F}]/gu, ''); // مسح الإيموجي
+                // مسح الرموز التعبيرية
+                const cleanText = text.replace(/[\u{1F600}-\u{1F64F}\u{1F300}-\u{1F5FF}\u{1F680}-\u{1F6FF}\u{1F700}-\u{1F77F}\u{1F780}-\u{1F7FF}\u{1F800}-\u{1F8FF}\u{1F900}-\u{1F9FF}\u{1FA00}-\u{1FA6F}\u{1FA70}-\u{1FAFF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}]/gu, '');
+                
+                if (cleanText.trim() === '') return;
+
                 const utterance = new SpeechSynthesisUtterance(cleanText);
                 utterance.lang = 'ar-SA';
-                utterance.rate = 0.9;
+                utterance.rate = 0.9; 
+                utterance.pitch = 1.0;
                 window.speechSynthesis.speak(utterance);
             }
         }
 
-        async function sendMessage() {
+        function sendMessage() {
             const text = chatInput.value.trim();
             if (text === '') return;
 
-            // رسالة المستخدم
             const userRow = document.createElement('div');
             userRow.className = 'msg-row user';
             userRow.innerHTML = `<div class="msg-bubble">${text}</div>`;
@@ -170,61 +169,41 @@
             chatBox.appendChild(loadingRow);
             chatBox.scrollTop = chatBox.scrollHeight;
 
-            // طلب المفتاح
-            if (!apiKey) {
-                apiKey = prompt("🔑 يرجى إدخال مفتاح OpenRouter (يبدأ بـ sk-or-v1-):");
-                if (apiKey) {
-                    localStorage.setItem('openrouterKey', apiKey);
-                } else {
-                    chatBox.removeChild(loadingRow);
-                    return;
-                }
-            }
-
-            try {
-                const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-                    method: "POST",
-                    headers: {
-                        "Authorization": `Bearer ${apiKey}`,
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
-                        "model": "meta-llama/llama-3-8b-instruct:free",
-                        "messages": [
-                            {"role": "system", "content": "أنت معلم ذكي للصف الثالث المتوسط في السعودية. أجب على الطالب باللغة العربية بأسلوب مبسط."},
-                            {"role": "user", "content": text}
-                        ]
-                    })
-                });
-
-                const data = await response.json();
+            setTimeout(() => {
                 chatBox.removeChild(loadingRow);
+                let reply = "";
+                const txt = text.toLowerCase();
 
-                if (data.choices && data.choices.length > 0) {
-                    const reply = data.choices[0].message.content;
-                    const aiRow = document.createElement('div');
-                    aiRow.className = 'msg-row ai';
-                    aiRow.innerHTML = `<div class="msg-bubble">${reply.replace(/\n/g, '<br>')}</div>`;
-                    chatBox.appendChild(aiRow);
-                    
-                    // تفعيل الصوت للرد
-                    speakText(reply); 
-                } else {
-                    const errorRow = document.createElement('div');
-                    errorRow.className = 'msg-row ai';
-                    errorRow.innerHTML = `<div class="msg-bubble" style="color:#ff5e5e;">⚠️ تأكد من صحة المفتاح.</div>`;
-                    chatBox.appendChild(errorRow);
+                // قاعدة المعرفة (بدون مفاتيح)
+                if (txt.includes('سلام') || txt.includes('مرحبا') || txt.includes('هلا') || txt.includes('السلام عليكم')) {
+                    reply = "وعليكم السلام ورحمة الله وبركاته! وش تبي تذاكر اليوم؟ (مثلاً: علوم)";
+                } 
+                else if (txt.includes('وراثة') || txt.includes('جينات')) {
+                    reply = "درس الوراثة في ثالث متوسط: هو انتقال الصفات من الآباء إلى الأبناء. المسؤول عن ذلك هو الجينات. مثلاً، لون عينيك جاء من جينات والديك.";
+                }
+                else if (txt.includes('أسلوب') || txt.includes('اسلوب')) {
+                    reply = "درس أسلوب العلم: هو الطريقة العلمية لحل المشكلات. خطواته: أولا الملاحظة، ثانيا الفرضية، ثالثا التجربة، رابعا تحليل البيانات، خامسا الاستنتاج.";
+                }
+                else if (txt.includes('زلازل') || txt.includes('براكين')) {
+                    reply = "درس الزلازل والبراكين: الزلازل بسبب تحرك الصفائح، والبراكين بسبب خروج الحمم من باطن الأرض.";
+                }
+                else if (txt.includes('علوم') || txt.includes('علم')) {
+                    reply = "منهج العلوم ثالث متوسط يشمل: أسلوب العلم، الزلازل والبراكين، الوراثة، والتفاعلات الكيميائية. اكتب اسم الدرس وسأشرحه لك فوراً.";
+                }
+                else {
+                    reply = "سؤال رائع! اكتب اسم المادة أو اسم الدرس عشان أشرحه لك فوراً.";
                 }
 
-            } catch (error) {
-                chatBox.removeChild(loadingRow);
-                const errorRow = document.createElement('div');
-                errorRow.className = 'msg-row ai';
-                errorRow.innerHTML = `<div class="msg-bubble" style="color:#ff5e5e;">⚠️ خطأ في الاتصال بالإنترنت.</div>`;
-                chatBox.appendChild(errorRow);
-            }
-            
-            chatBox.scrollTop = chatBox.scrollHeight;
+                const aiRow = document.createElement('div');
+                aiRow.className = 'msg-row ai';
+                aiRow.innerHTML = `<div class="msg-bubble">${reply}</div>`;
+                chatBox.appendChild(aiRow);
+                chatBox.scrollTop = chatBox.scrollHeight;
+
+                // تشغيل الصوت
+                speakText(reply);
+
+            }, 1000); 
         }
 
         chatInput.addEventListener('keypress', e => { 
