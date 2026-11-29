@@ -34,15 +34,10 @@
         
         /* زر المايك */
         .mic-btn { 
-            width: 50px; height: 50px; 
-            border-radius: 50%; 
-            background-color: #1f2229; 
-            color: #8b929e; 
-            border: 2px solid #1f2229; 
-            cursor: pointer; 
-            font-size: 20px; 
-            display: flex; justify-content: center; align-items: center; 
-            transition: 0.3s;
+            width: 50px; height: 50px; border-radius: 50%; 
+            background-color: #1f2229; color: #8b929e; 
+            border: 2px solid #1f2229; cursor: pointer; 
+            font-size: 20px; display: flex; justify-content: center; align-items: center; transition: 0.3s;
         }
         .mic-btn:hover { border-color: #00f2fe; color: #00f2fe; }
         .mic-btn.listening { background-color: #ff0844; color: #fff; border-color: #ff0844; animation: pulse 1s infinite; }
@@ -123,8 +118,7 @@
                 isListening = false;
                 micBtn.classList.remove('listening');
                 micBtn.innerHTML = '🎤';
-                // إرسال تلقائي بعد التحدث
-                sendMessage();
+                sendMessage(); // إرسال تلقائي بعد التحدث
             };
 
             recognition.onerror = function(event) {
@@ -157,10 +151,12 @@
         // دالة نطق الرد بصوت (Text to Speech)
         function speakText(text) {
             if ('speechSynthesis' in window) {
+                // إيقاف أي صوت شغال حالياً عشان ما يتداخل
+                window.speechSynthesis.cancel(); 
                 const utterance = new SpeechSynthesisUtterance(text);
-                utterance.lang = 'ar-SA'; // الصوت بالعربية
-                utterance.rate = 1.0; // سرعة الكلام
-                utterance.pitch = 1.0; // نبرة الصوت
+                utterance.lang = 'ar-SA';
+                utterance.rate = 1.0;
+                utterance.pitch = 1.0;
                 window.speechSynthesis.speak(utterance);
             }
         }
@@ -169,7 +165,6 @@
             const text = chatInput.value.trim();
             if (text === '') return;
 
-            // إضافة رسالة المستخدم
             const userRow = document.createElement('div');
             userRow.className = 'msg-row user';
             userRow.innerHTML = `<div class="msg-bubble">${text}</div>`;
@@ -197,14 +192,16 @@
                 else if (txt.includes('أسلوب') || txt.includes('اسلوب')) {
                     reply = "🔬 درس (أسلوب العلم): هو الطريقة العلمية لحل المشكلات. خطواته: 1. الملاحظة 2. الفرضية 3. التجربة 4. تحليل البيانات 5. الاستنتاج.";
                 }
+                else if (txt.includes('زلازل') || txt.includes('براكين')) {
+                    reply = "🌍 درس (الزلازل والبراكين): الزلازل بسبب تحرك الصفائح، والبراكين بسبب خروج الحمم من باطن الأرض.";
+                }
                 else if (txt.includes('علوم') || txt.includes('علم')) {
                     reply = "📙 منهج العلوم (ثالث متوسط) يشمل: أسلوب العلم، الزلازل والبراكين، الوراثة، والتفاعلات الكيميائية. اكتب اسم الدرس (مثلاً: الوراثة) وسأشرحه لك فوراً.";
                 }
                 else {
-                    reply = "💡 سؤال رائع! اكتب اسم المادة (علوم، رياضيات) أو اسم الدرس (الوراثة) عشان أشرحه لك فوراً.";
+                    reply = "💡 سؤال رائع! اكتب اسم المادة (علوم) أو اسم الدرس (الوراثة) عشان أشرحه لك فوراً.";
                 }
 
-                // إضافة الرد
                 const aiRow = document.createElement('div');
                 aiRow.className = 'msg-row ai';
                 aiRow.innerHTML = `<div class="msg-bubble">${reply}</div>`;
