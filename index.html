@@ -10,39 +10,120 @@
         body { background-color: #0f1115; color: #fff; display: flex; height: 100vh; overflow: hidden; }
         
         /* القائمة الجانبية (يمين) */
-        .sidebar { width: 280px; background-color: #15171e; border-left: 1px solid #1f2229; padding: 30px 20px; display: flex; flex-direction: column; }
-        .logo { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 40px; color: #00f2fe; font-size: 24px; font-weight: 700; }
+        .sidebar { 
+            width: 280px; 
+            background-color: #15171e; 
+            border-left: 1px solid #1f2229; 
+            padding: 30px 20px; 
+            display: flex; 
+            flex-direction: column; 
+            order: 2; /* يخليها على اليمين */
+        }
+        .logo { 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 10px; 
+            margin-bottom: 40px; 
+            color: #00f2fe; 
+            font-size: 24px; 
+            font-weight: 700; 
+        }
         .nav-menu { display: flex; flex-direction: column; gap: 12px; }
-        .nav-btn { background: transparent; border: 1px solid transparent; color: #8b929e; padding: 15px; border-radius: 10px; cursor: pointer; text-align: right; font-size: 15px; font-weight: 600; transition: 0.3s; }
-        .nav-btn:hover, .nav-btn.active { background-color: #1a2b36; border: 1px solid #00f2fe; color: #00f2fe; }
-        
+        .nav-btn { 
+            background: transparent; 
+            border: 1px solid transparent; 
+            color: #8b929e; 
+            padding: 15px; 
+            border-radius: 10px; 
+            cursor: pointer; 
+            text-align: right; 
+            font-size: 15px; 
+            font-weight: 600; 
+            transition: 0.3s; 
+        }
+        .nav-btn:hover, .nav-btn.active { 
+            background-color: #1a2b36; 
+            border: 1px solid #00f2fe; 
+            color: #00f2fe; 
+        }
+
         /* المحتوى (يسار) */
-        .content { flex: 1; display: flex; flex-direction: column; height: 100vh; padding: 30px; }
-        .page-section { display: none; flex-direction: column; height: 100%; }
-        .page-section.active { display: flex; }
+        .content { 
+            flex: 1; 
+            display: flex; 
+            flex-direction: column; 
+            height: 100vh; 
+            padding: 30px; 
+            order: 1; /* يخليه على اليسار */
+        }
         .chat-header { margin-bottom: 20px; text-align: center; }
         .chat-header h1 { font-size: 32px; font-weight: 700; margin-bottom: 5px; }
         .chat-header p { color: #8b929e; font-size: 15px; }
-        
+
         /* المحادثة */
-        .chat-container { flex: 1; display: flex; flex-direction: column; background-color: #15171e; border-radius: 15px; border: 1px solid #1f2229; overflow: hidden; }
-        .chat-box { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; }
+        .chat-container { 
+            flex: 1; 
+            display: flex; 
+            flex-direction: column; 
+            background-color: #15171e; 
+            border-radius: 15px; 
+            border: 1px solid #1f2229; 
+            overflow: hidden; 
+        }
+        .chat-box { 
+            flex: 1; 
+            padding: 20px; 
+            overflow-y: auto; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 15px; 
+        }
         .msg-row { display: flex; max-width: 80%; }
         .msg-row.ai { align-self: flex-start; }
         .msg-row.user { align-self: flex-end; }
         .msg-bubble { padding: 15px 20px; border-radius: 12px; font-size: 15px; line-height: 1.6; }
         .ai .msg-bubble { background-color: #1a2b36; border: 1px solid rgba(0, 242, 254, 0.2); color: #e0faff; }
         .user .msg-bubble { background-color: #00f2fe; color: #000; font-weight: 600; }
-        
-        /* خانة الكتابة */
-        .input-area { display: flex; padding: 15px; background-color: #0d0f17; border-top: 1px solid #1f2229; gap: 10px; align-items: center; }
-        #chatInput { flex: 1; padding: 15px; background-color: #15171e; border: 1px solid #1f2229; border-radius: 10px; color: #fff; font-size: 15px; outline: none; }
+
+        /* خانة الإدخال (تحت) */
+        .input-area { 
+            display: flex; 
+            padding: 15px; 
+            background-color: #0d0f17; 
+            border-top: 1px solid #1f2229; 
+            gap: 10px; 
+            align-items: center; 
+        }
+        #chatInput { 
+            flex: 1; 
+            padding: 15px; 
+            background-color: #15171e; 
+            border: 1px solid #1f2229; 
+            border-radius: 10px; 
+            color: #fff; 
+            font-size: 15px; 
+            outline: none; 
+            transition: 0.3s;
+        }
         #chatInput:focus { border-color: #00f2fe; }
-        .send-btn { padding: 15px 30px; background-color: #00f2fe; color: #000; border: none; border-radius: 10px; font-weight: 700; font-size: 15px; cursor: pointer; }
+        .send-btn { 
+            padding: 15px 30px; 
+            background-color: #00f2fe; 
+            color: #000; 
+            border: none; 
+            border-radius: 10px; 
+            font-weight: 700; 
+            font-size: 15px; 
+            cursor: pointer; 
+            transition: 0.3s;
+        }
+        .send-btn:hover { background-color: #00d2ff; }
     </style>
 </head>
 <body>
 
+    <!-- القائمة الجانبية (يمين) -->
     <aside class="sidebar">
         <div class="logo"><span>🤖</span> AI Tutor</div>
         <nav class="nav-menu">
@@ -52,28 +133,28 @@
         </nav>
     </aside>
 
+    <!-- المحتوى (يسار) -->
     <main class="content">
-        <section class="page-section active">
-            <div class="chat-header">
-                <h1>المعلم الذكي AI</h1>
-                <p>اسألني عن أي شي، وسأشرحه لك بأبسط طريقة!</p>
+        <div class="chat-header">
+            <h1>المعلم الذكي AI</h1>
+            <p>اسألني عن أي شي، وسأشرحه لك بأبسط طريقة!</p>
+        </div>
+        
+        <div class="chat-container">
+            <div class="chat-box" id="chatBox">
+                <div class="msg-row ai">
+                    <div class="msg-bubble">أهلاً بك يا بطل! 👋 أنا معلمك الذكي. كيف أقدر أساعدك في دراستك اليوم؟</div>
+                </div>
             </div>
             
-            <div class="chat-container">
-                <div class="chat-box" id="chatBox">
-                    <div class="msg-row ai">
-                        <div class="msg-bubble">أهلاً بك يا بطل! 👋 أنا معلمك الذكي. كيف أقدر أساعدك في دراستك اليوم؟</div>
-                    </div>
-                </div>
-                
-                <div class="input-area">
-                    <input type="text" id="chatInput" placeholder="اكتب سؤالك هنا...">
-                    <button onclick="sendMessage()" class="send-btn">إرسال</button>
-                </div>
+            <div class="input-area">
+                <input type="text" id="chatInput" placeholder="اكتب سؤالك هنا...">
+                <button onclick="sendMessage()" class="send-btn">إرسال</button>
             </div>
-        </section>
+        </div>
     </main>
 
+    <!-- كود JavaScript -->
     <script>
         const chatBox = document.getElementById('chatBox');
         const chatInput = document.getElementById('chatInput');
@@ -82,12 +163,14 @@
             const text = chatInput.value.trim();
             if (text === '') return;
 
+            // إضافة رسالة المستخدم
             const userRow = document.createElement('div');
             userRow.className = 'msg-row user';
             userRow.innerHTML = `<div class="msg-bubble">${text}</div>`;
             chatBox.appendChild(userRow);
             chatInput.value = '';
 
+            // رد المعلم الذكي
             setTimeout(() => {
                 let reply = "💡 اكتب اسم الصف والدرس (مثلاً: 3 متوسط الوراثة).";
                 if (text.includes('وراثة')) reply = "🧬 الوراثة: الجينات تحمل الصفات من الآباء للأبناء.";
